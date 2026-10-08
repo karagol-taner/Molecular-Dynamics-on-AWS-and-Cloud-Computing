@@ -15,13 +15,20 @@ set mini_prefix = step6.0_minimization
 set equi_prefix = step6.%d_equilibration
 set prod_prefix = step7_production
 set prod_step   = step7
-export OMPI_ALLOW_RUN_AS_ROOT=1
-export OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1
+# Colab runs as root; Open MPI refuses to start as root unless this is allowed
+setenv OMPI_ALLOW_RUN_AS_ROOT 1
+setenv OMPI_ALLOW_RUN_AS_ROOT_CONFIRM 1
+
+# gmx grompp is a serial program and is started WITHOUT mpirun. Starting it through mpirun
+# makes every rank write the same mdout.mdp file; with 90 or 96 ranks this made grompp fail
+# ("Could not open file 'mdout.mdp'") in the runs reported in the paper.
+# --oversubscribe is needed because Open MPI counts the 48 physical cores of the TPU v2 host,
+# not its 96 hardware threads, as available slots.
 
 # Minimization
 # In the case that there is a problem during minimization using a single precision of GROMACS, please try to use 
 # a double precision of GROMACS only for the minimization step.
-mpirun --allow-run-as-root --oversubscribe -np 72 gmx_mpi grompp -f ${mini_prefix}.mdp -o ${mini_prefix}.tpr -c ${init}.gro -r ${rest_prefix}.gro -p topol.top -n index.ndx
+gmx_mpi grompp -f ${mini_prefix}.mdp -o ${mini_prefix}.tpr -c ${init}.gro -r ${rest_prefix}.gro -p topol.top -n index.ndx
 mpirun --allow-run-as-root --oversubscribe -np 72 gmx_mpi mdrun -ntomp 1 -v -deffnm ${mini_prefix}
 
 # Equilibration
@@ -34,7 +41,7 @@ while ( ${cnt} <= ${cntmax} )
     set pstep = `printf ${equi_prefix} ${pcnt}`
     if ( ${cnt} == 1 ) set pstep = ${mini_prefix}
 
-    mpirun --allow-run-as-root --oversubscribe -np 72 gmx_mpi grompp -f ${istep}.mdp -o ${istep}.tpr -c ${pstep}.gro -r ${rest_prefix}.gro -p topol.top -n index.ndx
+    gmx_mpi grompp -f ${istep}.mdp -o ${istep}.tpr -c ${pstep}.gro -r ${rest_prefix}.gro -p topol.top -n index.ndx
     mpirun --allow-run-as-root --oversubscribe -np 72 gmx_mpi mdrun -ntomp 1 -v -deffnm ${istep}
     @ cnt += 1
 end
@@ -50,9 +57,9 @@ while ( ${cnt} <= ${cntmax} )
 
 	if ( ${cnt} == 1 ) then
         set pstep = `printf ${equi_prefix} 6`
-        mpirun --allow-run-as-root --oversubscribe -np 72 gmx_mpi grompp -f ${prod_prefix}.mdp -o ${istep}.tpr -c ${pstep}.gro -p topol.top -n index.ndx
+        gmx_mpi grompp -f ${prod_prefix}.mdp -o ${istep}.tpr -c ${pstep}.gro -p topol.top -n index.ndx
 	else
-        mpirun --allow-run-as-root --oversubscribe -np 72 gmx_mpi grompp -f ${prod_prefix}.mdp -o ${istep}.tpr -c ${pstep}.gro -t ${pstep}.cpt -p topol.top -n index.ndx
+        gmx_mpi grompp -f ${prod_prefix}.mdp -o ${istep}.tpr -c ${pstep}.gro -t ${pstep}.cpt -p topol.top -n index.ndx
 	endif
     mpirun --allow-run-as-root --oversubscribe -np 72 gmx_mpi mdrun -ntomp 1 -v -deffnm ${istep}
     @ cnt += 1

@@ -73,10 +73,10 @@ chmod +x start.sh
 
 nohup ./start.sh > script_output.log 2>&1 & #if you want to run script on background
 ```
-9. You can use SCP to securely transfer files between your EC2 instance and your local Windows computer.
+9. You can use SCP to securely transfer files between your instance and your local Windows computer.
 You will need an SCP client for Windows, such as WinSCP or PuTTY's pscp.
 
-10. If you use WinSCP client, you will need to have private key file.ppk. You can generate this file with PuTTYgen. After generating SSH key, copy the open-ssh format on the screen and paste this key to Google instance options SSH key section. If you want to access the first user filws via WinSCP, you can edit the username at the end of the key. You should make the username same as the original username.
+10. If you use WinSCP client, you will need to have private key file.ppk. You can generate this file with PuTTYgen. After generating SSH key, copy the open-ssh format on the screen and paste this key to Google instance options SSH key section. If you want to access the files of the first user via WinSCP, you can edit the username at the end of the key. You should make the username same as the original username.
 
 11. Configure WinSCP to use the private key:
 
@@ -93,14 +93,14 @@ You will need an SCP client for Windows, such as WinSCP or PuTTY's pscp.
 nohup gmx mdrun -deffnm step6.0_minimization -cpi md.cpt -cpt 3 -v > script_output.log &
 ```
 
-12. If your local internet speed is low, you can upload files to Google Drive using VM's internet connection using a third party tool called [gdrive.](https://github.com/prasmussen/gdrive)
+13. If your local internet speed is low, you can upload files to Google Drive using VM's internet connection using a third party tool called [gdrive.](https://github.com/prasmussen/gdrive)
 ```
 wget https://github.com/BugCode1/gdrive/releases/download/2.1.2/gdrive_2.1.2_linux_386.tar.gz
 tar -xvf gdrive_2.1.2_linux_386.tar.gz
 ./gdrive about
 ./gdrive upload --parent GoogleDriveFolderID --recursive ./FolderName
 ```
-If gdrive doesnt work, you can use another tool called gdown to downbload large folders:
+If gdrive does not work, you can use another tool called gdown to download large folders:
 ```
 pip install gdown
 pip install --upgrade gdown

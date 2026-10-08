@@ -1,0 +1,2162 @@
+                      :-) GROMACS - gmx mdrun, 2024.3 (-:
+
+Copyright 1991-2024 The GROMACS Authors.
+GROMACS is free software; you can redistribute it and/or modify it
+under the terms of the GNU Lesser General Public License
+as published by the Free Software Foundation; either version 2.1
+of the License, or (at your option) any later version.
+
+                         Current GROMACS contributors:
+       Mark Abraham           Andrey Alekseenko           Vladimir Basov      
+      Cathrine Bergh            Eliane Briand               Ania Brown        
+      Mahesh Doijade            Giacomo Fiorin          Stefan Fleischmann    
+      Sergey Gorelov         Gilles Gouaillardet            Alan Gray         
+     M. Eric Irrgang         Farzaneh Jalalypour            Joe Jordan        
+     Carsten Kutzner           Justin A. Lemkul          Magnus Lundborg      
+       Pascal Merz              Vedran Miletic            Dmitry Morozov      
+       Julien Nabet              Szilard Pall        Andrea Pasquadibisceglie 
+    Michele Pellegrino          Hubert Santuz             Roland Schulz       
+     Tatiana Shugaeva          Alexey Shvetsov            Philip Turner       
+     Alessandra Villa      Sebastian Wingbermuehle  
+
+                         Previous GROMACS contributors:
+        Emile Apol             Rossen Apostolov           James Barnett       
+        Paul Bauer          Herman J.C. Berendsen          Par Bjelkmar       
+      Christian Blau          Viacheslav Bolnykh            Kevin Boyd        
+    Aldert van Buuren          Carlo Camilloni           Rudi van Drunen      
+      Anton Feenstra           Oliver Fleetwood            Vytas Gapsys       
+       Gaurav Garg             Gerrit Groenhof            Bert de Groot       
+      Anca Hamuraru           Vincent Hindriksen          Victor Holanda      
+     Aleksei Iupinov          Christoph Junghans        Prashanth Kanduri     
+   Dimitrios Karkoulis           Peter Kasson             Sebastian Kehl      
+     Sebastian Keller             Jiri Kraus               Per Larsson        
+      Viveca Lindahl            Erik Marklund           Pieter Meulenhoff     
+      Teemu Murtola              Sander Pronk             Michael Shirts      
+      Alfons Sijbers            Balint Soproni         David van der Spoel    
+      Peter Tieleman            Carsten Uphoff             Jon Vincent        
+     Teemu Virolainen         Christian Wennberg           Maarten Wolf       
+      Artem Zhmurov       
+
+                  Coordinated by the GROMACS project leaders:
+                           Berk Hess and Erik Lindahl
+
+GROMACS:      gmx mdrun, version 2024.3
+Executable:   /usr/local/gromacs/bin/gmx
+Data prefix:  /usr/local/gromacs
+Working dir:  /content/drive/MyDrive/MD/melittin-charmm-gui/gromacs-1
+Process ID:   84423
+Command line:
+  gmx mdrun -v -deffnm step6.2_equilibration
+
+GROMACS version:     2024.3
+Precision:           mixed
+Memory model:        64 bit
+MPI library:         thread_mpi
+OpenMP support:      enabled (GMX_OPENMP_MAX_THREADS = 128)
+GPU support:         CUDA
+NBNxM GPU setup:     super-cluster 2x2x2 / cluster 8
+SIMD instructions:   AVX_512
+CPU FFT library:     fftw-3.3.8-sse2-avx-avx2-avx2_128-avx512
+GPU FFT library:     cuFFT
+Multi-GPU FFT:       none
+RDTSCP usage:        enabled
+TNG support:         enabled
+Hwloc support:       disabled
+Tracing support:     disabled
+C compiler:          /usr/bin/cc GNU 11.4.0
+C compiler flags:    -fexcess-precision=fast -funroll-all-loops -march=skylake-avx512 -Wno-missing-field-initializers -O3 -DNDEBUG
+C++ compiler:        /usr/bin/c++ GNU 11.4.0
+C++ compiler flags:  -fexcess-precision=fast -funroll-all-loops -march=skylake-avx512 -Wno-missing-field-initializers -Wno-cast-function-type-strict SHELL:-fopenmp -O3 -DNDEBUG
+BLAS library:        External - detected on the system
+LAPACK library:      External - detected on the system
+CUDA compiler:       /usr/local/cuda/bin/nvcc nvcc: NVIDIA (R) Cuda compiler driver;Copyright (c) 2005-2024 NVIDIA Corporation;Built on Wed_Aug_14_10:10:22_PDT_2024;Cuda compilation tools, release 12.6, V12.6.68;Build cuda_12.6.r12.6/compiler.34714021_0
+CUDA compiler flags:-std=c++17;--generate-code=arch=compute_50,code=sm_50;--generate-code=arch=compute_52,code=sm_52;--generate-code=arch=compute_60,code=sm_60;--generate-code=arch=compute_61,code=sm_61;--generate-code=arch=compute_70,code=sm_70;--generate-code=arch=compute_75,code=sm_75;--generate-code=arch=compute_80,code=sm_80;--generate-code=arch=compute_86,code=sm_86;--generate-code=arch=compute_89,code=sm_89;--generate-code=arch=compute_90,code=sm_90;-Wno-deprecated-gpu-targets;--generate-code=arch=compute_53,code=sm_53;--generate-code=arch=compute_80,code=sm_80;-use_fast_math;-Xptxas;-warn-double-usage;-Xptxas;-Werror;-D_FORCE_INLINES;-Xcompiler;-fopenmp;-fexcess-precision=fast -funroll-all-loops -march=skylake-avx512 -Wno-missing-field-initializers -Wno-cast-function-type-strict SHELL:-fopenmp -O3 -DNDEBUG
+CUDA driver:         12.20
+CUDA runtime:        12.60
+
+
+Running on 1 node with total 6 cores, 12 processing units, 1 compatible GPU
+Hardware detected on host 055964cfec12:
+  CPU info:
+    Vendor: Intel
+    Brand:  Intel(R) Xeon(R) CPU @ 2.20GHz
+    Family: 6   Model: 85   Stepping: 7
+    Features: aes apic avx avx2 avx512f avx512cd avx512bw avx512vl avx512secondFMA clfsh cmov cx8 cx16 f16c fma hle htt intel lahf mmx msr nonstop_tsc pcid pclmuldq pdpe1gb popcnt pse rdrnd rdtscp rtm sse2 sse3 sse4.1 sse4.2 ssse3 x2apic
+    Number of AVX-512 FMA units: 2
+  Hardware topology: Basic
+    Packages, cores, and logical processors:
+    [indices refer to OS logical processors]
+      Package  0: [   0   6] [   1   7] [   2   8] [   3   9] [   4  10] [   5  11]
+    CPU limit set by OS: -1   Recommended max number of threads: 12
+  GPU info:
+    Number of GPUs detected: 1
+    #0: NVIDIA NVIDIA A100-SXM4-40GB, compute cap.: 8.0, ECC: yes, stat: compatible
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+M. J. Abraham, T. Murtola, R. Schulz, S. Páll, J. C. Smith, B. Hess, E.
+Lindahl
+GROMACS: High performance molecular simulations through multi-level
+parallelism from laptops to supercomputers
+SoftwareX 1 (2015) pp. 19-25
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+S. Páll, M. J. Abraham, C. Kutzner, B. Hess, E. Lindahl
+Tackling Exascale Software Challenges in Molecular Dynamics Simulations with
+GROMACS
+In S. Markidis & E. Laure (Eds.), Solving Software Challenges for Exascale 8759 (2015) pp. 3-27
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+S. Pronk, S. Páll, R. Schulz, P. Larsson, P. Bjelkmar, R. Apostolov, M. R.
+Shirts, J. C. Smith, P. M. Kasson, D. van der Spoel, B. Hess, and E. Lindahl
+GROMACS 4.5: a high-throughput and highly parallel open source molecular
+simulation toolkit
+Bioinformatics 29 (2013) pp. 845-54
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+B. Hess and C. Kutzner and D. van der Spoel and E. Lindahl
+GROMACS 4: Algorithms for highly efficient, load-balanced, and scalable
+molecular simulation
+J. Chem. Theory Comput. 4 (2008) pp. 435-447
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+D. van der Spoel, E. Lindahl, B. Hess, G. Groenhof, A. E. Mark and H. J. C.
+Berendsen
+GROMACS: Fast, Flexible and Free
+J. Comp. Chem. 26 (2005) pp. 1701-1719
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+E. Lindahl and B. Hess and D. van der Spoel
+GROMACS 3.0: A package for molecular simulation and trajectory analysis
+J. Mol. Mod. 7 (2001) pp. 306-317
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+H. J. C. Berendsen, D. van der Spoel and R. van Drunen
+GROMACS: A message-passing parallel molecular dynamics implementation
+Comp. Phys. Comm. 91 (1995) pp. 43-56
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE CITE THE DOI FOR THIS VERSION OF GROMACS ++++
+https://doi.org/10.5281/zenodo.13456374
+-------- -------- --- Thank You --- -------- --------
+
+Input Parameters:
+   integrator                     = md
+   tinit                          = 0
+   dt                             = 0.001
+   nsteps                         = 125000
+   init-step                      = 0
+   simulation-part                = 1
+   mts                            = false
+   mass-repartition-factor        = 1
+   comm-mode                      = Linear
+   nstcomm                        = 100
+   bd-fric                        = 0
+   ld-seed                        = -113800212
+   emtol                          = 10
+   emstep                         = 0.01
+   niter                          = 20
+   fcstep                         = 0
+   nstcgsteep                     = 1000
+   nbfgscorr                      = 10
+   rtpi                           = 0.05
+   nstxout                        = 0
+   nstvout                        = 0
+   nstfout                        = 0
+   nstlog                         = 1000
+   nstcalcenergy                  = 100
+   nstenergy                      = 1000
+   nstxout-compressed             = 5000
+   compressed-x-precision         = 1000
+   cutoff-scheme                  = Verlet
+   nstlist                        = 20
+   pbc                            = xyz
+   periodic-molecules             = false
+   verlet-buffer-tolerance        = 0.005
+   verlet-buffer-pressure-tolerance = 0.5
+   rlist                          = 1.2
+   coulombtype                    = PME
+   coulomb-modifier               = Potential-shift
+   rcoulomb-switch                = 0
+   rcoulomb                       = 1.2
+   epsilon-r                      = 1
+   epsilon-rf                     = inf
+   vdw-type                       = Cut-off
+   vdw-modifier                   = Force-switch
+   rvdw-switch                    = 1
+   rvdw                           = 1.2
+   DispCorr                       = No
+   table-extension                = 1
+   fourierspacing                 = 0.12
+   fourier-nx                     = 40
+   fourier-ny                     = 40
+   fourier-nz                     = 100
+   pme-order                      = 4
+   ewald-rtol                     = 1e-05
+   ewald-rtol-lj                  = 0.001
+   lj-pme-comb-rule               = Geometric
+   ewald-geometry                 = 3d
+   epsilon-surface                = 0
+   ensemble-temperature-setting   = constant
+   ensemble-temperature           = 303.15
+   tcoupl                         = V-rescale
+   nsttcouple                     = 100
+   nh-chain-length                = 0
+   print-nose-hoover-chain-variables = false
+   pcoupl                         = No
+   refcoord-scaling               = No
+   posres-com (3):
+      posres-com[0]= 0.00000e+00
+      posres-com[1]= 0.00000e+00
+      posres-com[2]= 0.00000e+00
+   posres-comB (3):
+      posres-comB[0]= 0.00000e+00
+      posres-comB[1]= 0.00000e+00
+      posres-comB[2]= 0.00000e+00
+   QMMM                           = false
+qm-opts:
+   ngQM                           = 0
+   constraint-algorithm           = Lincs
+   continuation                   = true
+   Shake-SOR                      = false
+   shake-tol                      = 0.0001
+   lincs-order                    = 4
+   lincs-iter                     = 1
+   lincs-warnangle                = 30
+   nwall                          = 0
+   wall-type                      = 9-3
+   wall-r-linpot                  = -1
+   wall-atomtype[0]               = -1
+   wall-atomtype[1]               = -1
+   wall-density[0]                = 0
+   wall-density[1]                = 0
+   wall-ewald-zfac                = 3
+   pull                           = false
+   awh                            = false
+   rotation                       = false
+   interactiveMD                  = false
+   disre                          = No
+   disre-weighting                = Conservative
+   disre-mixed                    = false
+   dr-fc                          = 1000
+   dr-tau                         = 0
+   nstdisreout                    = 100
+   orire-fc                       = 0
+   orire-tau                      = 0
+   nstorireout                    = 100
+   free-energy                    = no
+   cos-acceleration               = 0
+   deform (3x3):
+      deform[    0]={ 0.00000e+00,  0.00000e+00,  0.00000e+00}
+      deform[    1]={ 0.00000e+00,  0.00000e+00,  0.00000e+00}
+      deform[    2]={ 0.00000e+00,  0.00000e+00,  0.00000e+00}
+   simulated-tempering            = false
+   swapcoords                     = no
+   userint1                       = 0
+   userint2                       = 0
+   userint3                       = 0
+   userint4                       = 0
+   userreal1                      = 0
+   userreal2                      = 0
+   userreal3                      = 0
+   userreal4                      = 0
+   applied-forces:
+     electric-field:
+       x:
+         E0                       = 0
+         omega                    = 0
+         t0                       = 0
+         sigma                    = 0
+       y:
+         E0                       = 0
+         omega                    = 0
+         t0                       = 0
+         sigma                    = 0
+       z:
+         E0                       = 0
+         omega                    = 0
+         t0                       = 0
+         sigma                    = 0
+     density-guided-simulation:
+       active                     = false
+       group                      = protein
+       similarity-measure         = inner-product
+       atom-spreading-weight      = unity
+       force-constant             = 1e+09
+       gaussian-transform-spreading-width = 0.2
+       gaussian-transform-spreading-range-in-multiples-of-width = 4
+       reference-density-filename = reference.mrc
+       nst                        = 1
+       normalize-densities        = true
+       adaptive-force-scaling     = false
+       adaptive-force-scaling-time-constant = 4
+       shift-vector               = 
+       transformation-matrix      = 
+     qmmm-cp2k:
+       active                     = false
+       qmgroup                    = System
+       qmmethod                   = PBE
+       qmfilenames                = 
+       qmcharge                   = 0
+       qmmultiplicity             = 1
+     colvars:
+       active                     = false
+       configfile                 = 
+       seed                       = -1
+grpopts:
+   nrdf:     2702.58     16605.4       29418
+   ref-t:      303.15      303.15      303.15
+   tau-t:           1           1           1
+annealing:          No          No          No
+annealing-npoints:           0           0           0
+   acc:	           0           0           0
+   nfreeze:           N           N           N
+   energygrp-flags[  0]: 0
+
+Changing nstlist from 20 to 100, rlist from 1.2 to 1.281
+
+When checking whether update groups are usable:
+  Domain decomposition is not active, so there is no need for update groups
+1 GPU selected for this run.
+Mapping of GPU IDs to the 2 GPU tasks in the 1 rank on this node:
+  PP:0,PME:0
+PP tasks will do (non-perturbed) short-ranged interactions on the GPU
+PP task will update and constrain coordinates on the GPU
+PME tasks will do all aspects on the GPU
+Using 1 MPI thread
+Using 6 OpenMP threads 
+
+System total charge: 0.000
+Will do PME sum in reciprocal space for electrostatic interactions.
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+U. Essmann, L. Perera, M. L. Berkowitz, T. Darden, H. Lee and L. G. Pedersen 
+A smooth particle mesh Ewald method
+J. Chem. Phys. 103 (1995) pp. 8577-8592
+-------- -------- --- Thank You --- -------- --------
+
+Using a Gaussian width (1/beta) of 0.384195 nm for Ewald
+Potential shift: LJ r^-12: -2.648e-01 r^-6: -5.349e-01, Ewald -8.333e-06
+Initialized non-bonded Coulomb Ewald tables, spacing: 1.02e-03 size: 1176
+
+Generated table with 1140 data points for 1-4 COUL.
+Tabscale = 500 points/nm
+Generated table with 1140 data points for 1-4 LJ6.
+Tabscale = 500 points/nm
+Generated table with 1140 data points for 1-4 LJ12.
+Tabscale = 500 points/nm
+
+
+Using GPU 8x8 nonbonded short-range kernels
+
+Using a dual 8x8 pair-list setup updated with dynamic, rolling pruning:
+  outer list: updated every 100 steps, buffer 0.081 nm, rlist 1.281 nm
+  inner list: updated every  34 steps, buffer 0.001 nm, rlist 1.201 nm
+At tolerance 0.005 kJ/mol/ps per atom, equivalent classical 1x1 list would be:
+  outer list: updated every 100 steps, buffer 0.203 nm, rlist 1.403 nm
+  inner list: updated every  34 steps, buffer 0.070 nm, rlist 1.270 nm
+
+The average pressure is off by at most 0.32 bar due to missing LJ interactions
+
+Pinning threads with an auto-selected logical cpu stride of 2
+
+Initializing LINear Constraint Solver
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+B. Hess and H. Bekker and H. J. C. Berendsen and J. G. E. M. Fraaije
+LINCS: A Linear Constraint Solver for molecular simulations
+J. Comp. Chem. 18 (1997) pp. 1463-1472
+-------- -------- --- Thank You --- -------- --------
+
+The number of constraints is 4821
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+S. Miyamoto and P. A. Kollman
+SETTLE: An Analytical Version of the SHAKE and RATTLE Algorithms for Rigid
+Water Models
+J. Comp. Chem. 13 (1992) pp. 952-962
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+G. Bussi, D. Donadio and M. Parrinello
+Canonical sampling through velocity rescaling
+J. Chem. Phys. 126 (2007) pp. 014101
+-------- -------- --- Thank You --- -------- --------
+
+There are: 22741 Atoms
+
+Updating coordinates and applying constraints on the GPU.
+Center of mass motion removal mode is Linear
+We have the following groups for center of mass motion removal:
+  0:  SOLU_MEMB
+  1:  SOLV
+
+Started mdrun on rank 0 Sun Sep 22 17:20:25 2024
+
+           Step           Time
+              0        0.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.09799e+03    2.01763e+04    1.34180e+04    2.23967e+02    5.91755e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.92001e+03   -7.10542e+03    8.40897e+03   -2.49314e+05    1.20621e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    3.12281e+02    1.74802e+01   -2.05579e+05    6.24738e+04   -1.43105e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.43105e+05    3.08413e+02   -1.16749e+03    0.00000e+00
+
+           Step           Time
+           1000        1.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.03076e+03    2.01300e+04    1.35340e+04    2.08238e+02    4.84330e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.93536e+03   -6.82818e+03    8.35183e+03   -2.49791e+05    1.26776e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.16685e+02    4.00867e+01   -2.05656e+05    6.08094e+04   -1.44846e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.43868e+05    3.00196e+02   -1.68451e+03    0.00000e+00
+
+           Step           Time
+           2000        2.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    3.97368e+03    1.99603e+04    1.33986e+04    2.41764e+02    6.17905e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.88004e+03   -7.05566e+03    9.42878e+03   -2.50712e+05    1.16678e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.67831e+02    4.51607e+01   -2.06143e+05    6.13651e+04   -1.44777e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.43888e+05    3.02940e+02   -8.67083e+02    0.00000e+00
+
+           Step           Time
+           3000        3.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    3.98512e+03    2.02326e+04    1.34474e+04    2.42762e+02    5.54624e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.87624e+03   -7.23542e+03    8.76575e+03   -2.49502e+05    1.21946e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.08989e+02    4.77816e+01   -2.05356e+05    6.01261e+04   -1.45230e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.43893e+05    2.96823e+02   -1.11872e+03    0.00000e+00
+
+           Step           Time
+           4000        4.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.09071e+03    2.05402e+04    1.34689e+04    2.50632e+02    5.42851e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.78926e+03   -7.13654e+03    8.32418e+03   -2.50125e+05    1.23064e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.58219e+02    3.44940e+01   -2.06020e+05    6.06743e+04   -1.45346e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.43895e+05    2.99530e+02   -2.37410e+03    0.00000e+00
+
+           Step           Time
+           5000        5.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    3.96573e+03    2.02273e+04    1.34326e+04    2.69171e+02    7.01514e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.91286e+03   -7.31713e+03    8.79334e+03   -2.49843e+05    1.22414e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.73036e+02    5.84399e+01   -2.05733e+05    6.11728e+04   -1.44561e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.43931e+05    3.01991e+02   -1.58594e+03    0.00000e+00
+
+           Step           Time
+           6000        6.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.28820e+03    2.07795e+04    1.35001e+04    2.91170e+02    8.14334e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.79474e+03   -7.12531e+03    8.52723e+03   -2.49841e+05    1.28466e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.31812e+02    3.88726e+01   -2.04848e+05    6.17734e+04   -1.43075e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.43930e+05    3.04955e+02   -1.52507e+03    0.00000e+00
+
+           Step           Time
+           7000        7.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.16531e+03    2.00301e+04    1.35640e+04    2.52614e+02    5.34578e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.87311e+03   -7.00543e+03    8.74093e+03   -2.49720e+05    1.24680e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.99115e+02    5.26886e+01   -2.05247e+05    6.11657e+04   -1.44081e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.43957e+05    3.01956e+02   -1.64770e+03    0.00000e+00
+
+           Step           Time
+           8000        8.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    3.98280e+03    2.02751e+04    1.35084e+04    2.07555e+02    7.83108e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.90364e+03   -7.18725e+03    9.14635e+03   -2.50058e+05    1.26173e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.92952e+02    4.22293e+01   -2.05346e+05    6.08927e+04   -1.44453e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.43972e+05    3.00608e+02   -8.27916e+02    0.00000e+00
+
+           Step           Time
+           9000        9.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.16978e+03    2.04728e+04    1.35648e+04    2.58138e+02    6.40847e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.84844e+03   -7.35685e+03    9.68309e+03   -2.50565e+05    1.24824e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.19054e+02    4.09777e+01   -2.05052e+05    6.10733e+04   -1.43979e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.43984e+05    3.01500e+02   -9.39845e+02    0.00000e+00
+
+step 9900: timed with pme grid 40 40 100, coulomb cutoff 1.200: 102.4 M-cycles
+           Step           Time
+          10000       10.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.07389e+03    2.03965e+04    1.36903e+04    2.58842e+02    4.61991e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.92919e+03   -7.19039e+03    8.29041e+03   -2.49089e+05    9.85323e+02
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.90249e+02    4.41222e+01   -2.05075e+05    6.11748e+04   -1.43900e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44010e+05    3.02000e+02   -1.41589e+03    0.00000e+00
+
+step 10100: timed with pme grid 36 36 96, coulomb cutoff 1.271: 111.0 M-cycles
+step 10300: timed with pme grid 32 32 84, coulomb cutoff 1.430: 106.0 M-cycles
+step 10500: timed with pme grid 28 28 72, coulomb cutoff 1.634: 118.9 M-cycles
+step 10700: timed with pme grid 32 32 80, coulomb cutoff 1.469: 106.8 M-cycles
+step 10900: timed with pme grid 32 32 84, coulomb cutoff 1.430: 107.0 M-cycles
+           Step           Time
+          11000       11.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.04560e+03    2.04226e+04    1.36801e+04    2.58290e+02    6.28822e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.93090e+03   -7.06594e+03    9.44338e+03   -2.50670e+05    7.14823e+02
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.49210e+02    5.37776e+01   -2.05674e+05    6.05114e+04   -1.45163e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44016e+05    2.98725e+02   -1.25366e+03    0.00000e+00
+
+step 11100: timed with pme grid 36 36 84, coulomb cutoff 1.399: 107.1 M-cycles
+step 11300: timed with pme grid 36 36 96, coulomb cutoff 1.271: 104.3 M-cycles
+step 11500: timed with pme grid 40 40 96, coulomb cutoff 1.225: 120.0 M-cycles
+step 11700: timed with pme grid 40 40 100, coulomb cutoff 1.200: 132.8 M-cycles
+step 11900: timed with pme grid 32 32 80, coulomb cutoff 1.469: 128.1 M-cycles
+           Step           Time
+          12000       12.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.22325e+03    2.05013e+04    1.36344e+04    2.58605e+02    5.72749e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.89436e+03   -7.01340e+03    8.37694e+03   -2.49165e+05    6.83690e+02
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.54017e+02    4.66644e+01   -2.05048e+05    6.11414e+04   -1.43906e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44040e+05    3.01836e+02   -1.25698e+03    0.00000e+00
+
+step 12100: timed with pme grid 32 32 84, coulomb cutoff 1.430: 116.4 M-cycles
+step 12300: timed with pme grid 36 36 84, coulomb cutoff 1.399: 122.4 M-cycles
+step 12500: timed with pme grid 36 36 96, coulomb cutoff 1.271: 114.3 M-cycles
+step 12700: timed with pme grid 40 40 100, coulomb cutoff 1.200: 127.3 M-cycles
+              optimal pme grid 40 40 100, coulomb cutoff 1.200
+           Step           Time
+          13000       13.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.28437e+03    2.02934e+04    1.37318e+04    2.32163e+02    7.59323e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.86338e+03   -7.20623e+03    8.14375e+03   -2.49213e+05    1.22729e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.02165e+02    5.09467e+01   -2.05014e+05    6.15063e+04   -1.43507e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44061e+05    3.03637e+02   -1.22187e+03    0.00000e+00
+
+           Step           Time
+          14000       14.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    3.98601e+03    2.03750e+04    1.35982e+04    2.40135e+02    7.05536e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.93886e+03   -7.35829e+03    9.25539e+03   -2.50409e+05    1.23798e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.64875e+02    4.65099e+01   -2.05553e+05    6.08683e+04   -1.44685e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44074e+05    3.00488e+02   -1.05310e+03    0.00000e+00
+
+           Step           Time
+          15000       15.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.09353e+03    2.05262e+04    1.37439e+04    2.27239e+02    6.34160e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.87642e+03   -7.39768e+03    8.96035e+03   -2.49577e+05    1.26615e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.74007e+02    4.23104e+01   -2.04601e+05    6.13146e+04   -1.43286e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44094e+05    3.02691e+02   -1.42304e+03    0.00000e+00
+
+           Step           Time
+          16000       16.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    3.92263e+03    2.07815e+04    1.35886e+04    2.31214e+02    9.85090e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.97264e+03   -7.22198e+03    8.57282e+03   -2.49531e+05    1.23435e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.96706e+02    4.60410e+01   -2.04808e+05    6.18369e+04   -1.42971e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44109e+05    3.05269e+02   -1.10931e+03    0.00000e+00
+
+           Step           Time
+          17000       17.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.00446e+03    2.07092e+04    1.36551e+04    2.47243e+02    3.32611e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.92743e+03   -7.22441e+03    8.63254e+03   -2.48511e+05    1.29122e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.77892e+02    4.42785e+01   -2.03712e+05    6.11873e+04   -1.42525e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44113e+05    3.02062e+02   -1.20036e+03    0.00000e+00
+
+           Step           Time
+          18000       18.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.16508e+03    2.04947e+04    1.37394e+04    2.52948e+02    8.86000e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.80351e+03   -7.26158e+03    8.03439e+03   -2.48834e+05    1.23041e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.25496e+02    4.55174e+01   -2.04716e+05    6.09924e+04   -1.43724e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44131e+05    3.01100e+02   -1.81270e+03    0.00000e+00
+
+           Step           Time
+          19000       19.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.11757e+03    2.08445e+04    1.35654e+04    2.57435e+02    4.63673e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.85351e+03   -7.08112e+03    9.01250e+03   -2.49229e+05    1.28067e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.32051e+02    4.32867e+01   -2.03757e+05    6.09564e+04   -1.42800e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44131e+05    3.00923e+02   -1.17568e+03    0.00000e+00
+
+           Step           Time
+          20000       20.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.27069e+03    2.04380e+04    1.34457e+04    2.24276e+02    6.71903e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.95765e+03   -7.06872e+03    9.09107e+03   -2.49843e+05    1.24827e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.04921e+02    6.06624e+01   -2.04603e+05    6.16462e+04   -1.42957e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44145e+05    3.04328e+02   -1.26333e+03    0.00000e+00
+
+           Step           Time
+          21000       21.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.13315e+03    2.05224e+04    1.35622e+04    2.49862e+02    3.46269e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.81410e+03   -7.08406e+03    9.00794e+03   -2.50346e+05    1.22117e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.19845e+02    5.37398e+01   -2.05311e+05    6.12494e+04   -1.44062e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44148e+05    3.02369e+02   -1.80056e+03    0.00000e+00
+
+           Step           Time
+          22000       22.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.07666e+03    2.02274e+04    1.32872e+04    2.43644e+02    6.54347e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.83112e+03   -7.35125e+03    9.33838e+03   -2.50345e+05    1.27121e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.46878e+02    4.64934e+01   -2.05762e+05    6.17030e+04   -1.44059e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44175e+05    3.04608e+02   -1.15975e+03    0.00000e+00
+
+           Step           Time
+          23000       23.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.16189e+03    2.03463e+04    1.33707e+04    2.58158e+02    4.82848e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.89097e+03   -7.15290e+03    8.69560e+03   -2.49678e+05    1.27882e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.05761e+02    5.00948e+01   -2.05225e+05    6.12673e+04   -1.43957e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44193e+05    3.02457e+02   -1.17656e+03    0.00000e+00
+
+           Step           Time
+          24000       24.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.23029e+03    2.05197e+04    1.34427e+04    2.31893e+02    5.70532e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.80959e+03   -7.23677e+03    9.36053e+03   -2.50092e+05    1.23977e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.46972e+02    4.77051e+01   -2.04843e+05    6.16435e+04   -1.43199e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44204e+05    3.04314e+02   -1.15444e+03    0.00000e+00
+
+           Step           Time
+          25000       25.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.11072e+03    2.03070e+04    1.33763e+04    1.87289e+02    8.02857e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.87005e+03   -7.25729e+03    9.29410e+03   -2.49325e+05    1.28792e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.61531e+02    6.11732e+01   -2.04446e+05    6.14867e+04   -1.42960e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44225e+05    3.03540e+02   -1.12733e+03    0.00000e+00
+
+           Step           Time
+          26000       26.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    3.97444e+03    2.02046e+04    1.34891e+04    2.76013e+02    4.93319e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.92885e+03   -7.20060e+03    8.72800e+03   -2.49603e+05    1.24309e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.48302e+02    5.35717e+01   -2.05309e+05    6.16257e+04   -1.43683e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44231e+05    3.04226e+02   -1.03814e+03    0.00000e+00
+
+           Step           Time
+          27000       27.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    3.95812e+03    1.98690e+04    1.34629e+04    2.38378e+02    3.87986e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.93013e+03   -6.99912e+03    8.44074e+03   -2.49519e+05    1.29283e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.93689e+02    4.55663e+01   -2.05748e+05    6.14352e+04   -1.44312e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44246e+05    3.03286e+02   -1.56672e+03    0.00000e+00
+
+           Step           Time
+          28000       28.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.15789e+03    2.04568e+04    1.33691e+04    2.38973e+02    5.55225e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.92638e+03   -7.35668e+03    8.52209e+03   -2.49492e+05    1.25760e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.21831e+02    4.87009e+01   -2.05293e+05    6.08684e+04   -1.44425e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44261e+05    3.00488e+02   -1.13866e+03    0.00000e+00
+
+           Step           Time
+          29000       29.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.05727e+03    2.06030e+04    1.34502e+04    2.31054e+02    5.36770e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.85706e+03   -6.82629e+03    7.95378e+03   -2.49534e+05    1.26999e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.06989e+02    4.43227e+01   -2.05333e+05    6.08032e+04   -1.44530e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44275e+05    3.00166e+02   -1.38550e+03    0.00000e+00
+
+           Step           Time
+          30000       30.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.15880e+03    2.02110e+04    1.34456e+04    2.10569e+02    6.33892e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.93703e+03   -6.91221e+03    8.68685e+03   -2.49772e+05    1.24646e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.85395e+02    3.89797e+01   -2.05201e+05    6.05475e+04   -1.44653e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44286e+05    2.98903e+02   -1.45629e+03    0.00000e+00
+
+           Step           Time
+          31000       31.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.06138e+03    1.97361e+04    1.35041e+04    2.28250e+02    6.41883e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.88376e+03   -6.93778e+03    1.01160e+04   -2.51964e+05    1.21256e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.12582e+02    4.32834e+01   -2.06539e+05    6.08794e+04   -1.45660e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44306e+05    3.00542e+02   -8.74806e+02    0.00000e+00
+
+           Step           Time
+          32000       32.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.09442e+03    2.03259e+04    1.34218e+04    2.20327e+02    7.24689e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.87303e+03   -7.14547e+03    9.29962e+03   -2.50590e+05    1.23450e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.45592e+02    4.74319e+01   -2.05700e+05    6.09250e+04   -1.44775e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44307e+05    3.00767e+02   -4.81219e+02    0.00000e+00
+
+           Step           Time
+          33000       33.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.03619e+03    2.02057e+04    1.35489e+04    2.81398e+02    5.18746e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.96361e+03   -7.36128e+03    8.78215e+03   -2.50228e+05    1.20103e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.02009e+02    3.54653e+01   -2.05981e+05    6.09991e+04   -1.44982e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44322e+05    3.01133e+02   -9.86601e+02    0.00000e+00
+
+           Step           Time
+          34000       34.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.28014e+03    2.04917e+04    1.34954e+04    2.53412e+02    4.21648e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.95750e+03   -7.15994e+03    8.73540e+03   -2.50135e+05    1.25508e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.38862e+02    4.83352e+01   -2.05197e+05    6.15568e+04   -1.43640e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44339e+05    3.03886e+02   -1.28519e+03    0.00000e+00
+
+           Step           Time
+          35000       35.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    3.95970e+03    2.03868e+04    1.34448e+04    2.53035e+02    2.64750e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.88890e+03   -7.23429e+03    8.32103e+03   -2.49770e+05    1.27018e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.23051e+02    4.96846e+01   -2.05881e+05    6.24460e+04   -1.43435e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44370e+05    3.08276e+02   -1.44909e+03    0.00000e+00
+
+           Step           Time
+          36000       36.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.19178e+03    2.06214e+04    1.35867e+04    2.53022e+02    5.26862e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.93468e+03   -7.40646e+03    8.73065e+03   -2.49221e+05    1.24124e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.67000e+02    5.01371e+01   -2.04398e+05    6.22563e+04   -1.42142e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44376e+05    3.07340e+02   -1.10058e+03    0.00000e+00
+
+           Step           Time
+          37000       37.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.05130e+03    2.04756e+04    1.36820e+04    2.34699e+02    5.77929e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    3.04158e+03   -7.23646e+03    8.78617e+03   -2.49475e+05    1.25976e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.91278e+02    6.08227e+01   -2.04470e+05    6.19290e+04   -1.42541e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44387e+05    3.05724e+02   -1.43112e+03    0.00000e+00
+
+           Step           Time
+          38000       38.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    3.93309e+03    2.00187e+04    1.34046e+04    2.20056e+02    5.58288e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.95803e+03   -7.27659e+03    8.81112e+03   -2.49727e+05    1.25264e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.40691e+02    6.47397e+01   -2.05744e+05    6.11110e+04   -1.44633e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44414e+05    3.01685e+02   -1.09007e+03    0.00000e+00
+
+           Step           Time
+          39000       39.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.15094e+03    2.03081e+04    1.34255e+04    2.56235e+02    5.18333e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.89242e+03   -6.94961e+03    8.87075e+03   -2.49968e+05    1.25668e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.04964e+02    3.59998e+01   -2.05165e+05    6.17741e+04   -1.43391e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44421e+05    3.04959e+02   -1.08803e+03    0.00000e+00
+
+           Step           Time
+          40000       40.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    3.99281e+03    2.04755e+04    1.35164e+04    2.35004e+02    7.43595e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.86093e+03   -7.08072e+03    8.64635e+03   -2.49560e+05    1.25242e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.95988e+02    5.52851e+01   -2.05036e+05    6.16048e+04   -1.43431e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44438e+05    3.04123e+02   -1.29390e+03    0.00000e+00
+
+           Step           Time
+          41000       41.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.01090e+03    2.06051e+04    1.33852e+04    2.68618e+02    6.90181e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.78884e+03   -7.24028e+03    8.99471e+03   -2.49913e+05    1.26294e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.68602e+02    4.25240e+01   -2.05257e+05    6.09856e+04   -1.44271e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44442e+05    3.01066e+02   -1.07295e+03    0.00000e+00
+
+           Step           Time
+          42000       42.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.21890e+03    2.01995e+04    1.35460e+04    2.58820e+02    4.37502e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.81520e+03   -7.17969e+03    8.96960e+03   -2.51061e+05    1.23283e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.61518e+02    5.57065e+01   -2.06439e+05    6.10160e+04   -1.45423e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44463e+05    3.01217e+02   -1.26766e+03    0.00000e+00
+
+           Step           Time
+          43000       43.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.22974e+03    2.04125e+04    1.35711e+04    2.16204e+02    5.54862e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.82334e+03   -7.31622e+03    7.64727e+03   -2.49171e+05    1.30765e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.41437e+02    3.82901e+01   -2.05744e+05    6.08319e+04   -1.44912e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44472e+05    3.00308e+02   -1.05698e+03    0.00000e+00
+
+           Step           Time
+          44000       44.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.19087e+03    2.02648e+04    1.34407e+04    2.25195e+02    5.44980e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.76996e+03   -7.09579e+03    9.01296e+03   -2.50330e+05    1.28621e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.18649e+02    5.18937e+01   -2.05610e+05    6.09134e+04   -1.44697e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44490e+05    3.00710e+02   -1.97126e+03    0.00000e+00
+
+           Step           Time
+          45000       45.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.19823e+03    2.02851e+04    1.35381e+04    1.93512e+02    3.49674e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.78324e+03   -7.11687e+03    9.49938e+03   -2.50897e+05    1.31925e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.53805e+02    3.59445e+01   -2.05572e+05    6.12482e+04   -1.44324e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44506e+05    3.02363e+02   -1.36941e+03    0.00000e+00
+
+           Step           Time
+          46000       46.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.16063e+03    2.01332e+04    1.33350e+04    2.28426e+02    3.96033e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.86153e+03   -7.04147e+03    8.58676e+03   -2.50038e+05    1.33859e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.91772e+02    6.06317e+01   -2.05844e+05    6.11911e+04   -1.44652e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44532e+05    3.02081e+02   -1.14653e+03    0.00000e+00
+
+           Step           Time
+          47000       47.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.05698e+03    2.04022e+04    1.34574e+04    2.42596e+02    7.33362e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.84017e+03   -7.00263e+03    8.43216e+03   -2.49824e+05    1.33258e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.70979e+02    4.64024e+01   -2.05472e+05    6.06027e+04   -1.44869e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44539e+05    2.99176e+02   -1.59027e+03    0.00000e+00
+
+           Step           Time
+          48000       48.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.17487e+03    2.02552e+04    1.35048e+04    2.57743e+02    6.16539e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.83896e+03   -7.13953e+03    8.75246e+03   -2.50371e+05    1.23722e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.05022e+02    4.42784e+01   -2.05879e+05    6.05701e+04   -1.45309e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44554e+05    2.99015e+02   -9.72954e+02    0.00000e+00
+
+           Step           Time
+          49000       49.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.28122e+03    2.06468e+04    1.35675e+04    2.87998e+02    5.94277e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.82003e+03   -6.81041e+03    8.30074e+03   -2.49231e+05    1.23416e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.99934e+02    5.97038e+01   -2.04284e+05    6.13232e+04   -1.42961e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44571e+05    3.02733e+02   -1.23126e+03    0.00000e+00
+
+           Step           Time
+          50000       50.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.24283e+03    2.03564e+04    1.37172e+04    2.91168e+02    5.17411e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.86540e+03   -7.06834e+03    9.00254e+03   -2.50043e+05    1.20600e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.10480e+02    3.40473e+01   -2.04834e+05    6.13759e+04   -1.43458e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44593e+05    3.02993e+02   -1.47153e+03    0.00000e+00
+
+           Step           Time
+          51000       51.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.21137e+03    2.03529e+04    1.34366e+04    2.57004e+02    4.36195e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.96061e+03   -6.79062e+03    9.55740e+03   -2.50457e+05    1.29239e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.08858e+02    3.71307e+01   -2.04590e+05    6.12715e+04   -1.43318e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44610e+05    3.02478e+02   -9.55821e+02    0.00000e+00
+
+           Step           Time
+          52000       52.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.25293e+03    2.03749e+04    1.33390e+04    2.08467e+02    3.55455e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.80662e+03   -6.59049e+03    8.61126e+03   -2.50700e+05    1.27347e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.23818e+02    5.19954e+01   -2.05812e+05    6.10520e+04   -1.44760e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44622e+05    3.01394e+02   -1.34518e+03    0.00000e+00
+
+           Step           Time
+          53000       53.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.11052e+03    2.02082e+04    1.35657e+04    2.32651e+02    4.29812e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.85669e+03   -6.88073e+03    8.56749e+03   -2.49649e+05    1.24650e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.91861e+02    4.50076e+01   -2.05062e+05    6.11518e+04   -1.43910e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44655e+05    3.01887e+02   -1.03725e+03    0.00000e+00
+
+           Step           Time
+          54000       54.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    3.95573e+03    2.02986e+04    1.34807e+04    2.67069e+02    6.14210e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.91474e+03   -6.71576e+03    9.16112e+03   -2.50592e+05    1.30513e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.44070e+02    5.27211e+01   -2.05266e+05    6.08839e+04   -1.44383e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44662e+05    3.00564e+02   -1.40444e+03    0.00000e+00
+
+           Step           Time
+          55000       55.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.06988e+03    2.03403e+04    1.35314e+04    2.55981e+02    5.65551e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.78986e+03   -6.82413e+03    7.95258e+03   -2.49164e+05    1.26144e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.00377e+02    4.62415e+01   -2.05184e+05    6.16814e+04   -1.43502e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44681e+05    3.04502e+02   -1.61993e+03    0.00000e+00
+
+           Step           Time
+          56000       56.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    3.97569e+03    2.02286e+04    1.34377e+04    2.62803e+02    7.88565e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.86668e+03   -6.99480e+03    8.96856e+03   -2.49459e+05    1.30380e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.20279e+02    4.36953e+01   -2.04767e+05    6.27391e+04   -1.42028e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44712e+05    3.09723e+02   -7.00733e+02    0.00000e+00
+
+           Step           Time
+          57000       57.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.20169e+03    2.03541e+04    1.35029e+04    2.31584e+02    4.08318e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.89834e+03   -6.72515e+03    8.48416e+03   -2.49371e+05    1.26975e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.32847e+02    4.02298e+01   -2.04540e+05    6.16472e+04   -1.42893e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44711e+05    3.04333e+02   -1.69433e+03    0.00000e+00
+
+           Step           Time
+          58000       58.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.12211e+03    2.06564e+04    1.34855e+04    2.59508e+02    6.29116e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.91399e+03   -6.95340e+03    8.72044e+03   -2.50290e+05    1.28243e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.00236e+02    5.03161e+01   -2.05190e+05    6.15615e+04   -1.43628e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44719e+05    3.03910e+02   -1.15976e+03    0.00000e+00
+
+           Step           Time
+          59000       59.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.19720e+03    2.01738e+04    1.35128e+04    2.34341e+02    5.35083e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.91434e+03   -7.13378e+03    9.36486e+03   -2.50156e+05    1.24616e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.82544e+02    5.12654e+01   -2.05059e+05    6.06602e+04   -1.44399e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44738e+05    2.99460e+02   -1.42315e+03    0.00000e+00
+
+           Step           Time
+          60000       60.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.20215e+03    2.00857e+04    1.35402e+04    2.31131e+02    4.71154e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.76927e+03   -7.16711e+03    9.02779e+03   -2.50404e+05    1.23544e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.10470e+02    5.52054e+01   -2.05867e+05    6.03199e+04   -1.45547e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44763e+05    2.97780e+02   -7.82229e+02    0.00000e+00
+
+           Step           Time
+          61000       61.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.19495e+03    2.01235e+04    1.35037e+04    2.60677e+02    7.71653e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.80907e+03   -6.98954e+03    8.96340e+03   -2.50552e+05    1.25617e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.14945e+02    5.42003e+01   -2.05784e+05    6.10593e+04   -1.44725e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44778e+05    3.01430e+02   -1.44861e+03    0.00000e+00
+
+           Step           Time
+          62000       62.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.20181e+03    2.02589e+04    1.33786e+04    2.45482e+02    7.12849e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.91361e+03   -6.95002e+03    9.63879e+03   -2.51228e+05    1.26036e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.21149e+02    5.27194e+01   -2.05636e+05    6.11085e+04   -1.44527e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44788e+05    3.01673e+02   -7.52921e+02    0.00000e+00
+
+           Step           Time
+          63000       63.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.03645e+03    2.01897e+04    1.34721e+04    2.49924e+02    7.32556e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.92525e+03   -6.75134e+03    8.96736e+03   -2.50094e+05    1.28947e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.90061e+02    4.96983e+01   -2.05102e+05    6.16008e+04   -1.43502e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44813e+05    3.04103e+02   -4.73736e+02    0.00000e+00
+
+           Step           Time
+          64000       64.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.24151e+03    2.05321e+04    1.34335e+04    2.36510e+02    5.29454e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.85824e+03   -6.89430e+03    9.08233e+03   -2.50146e+05    1.27858e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.83198e+02    5.02590e+01   -2.04791e+05    6.14449e+04   -1.43346e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44836e+05    3.03334e+02   -1.68381e+03    0.00000e+00
+
+           Step           Time
+          65000       65.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.12284e+03    2.04992e+04    1.34151e+04    2.19739e+02    5.29576e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.93831e+03   -6.79180e+03    8.62124e+03   -2.49716e+05    1.28439e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.48525e+02    3.93726e+01   -2.04767e+05    6.18002e+04   -1.42966e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44851e+05    3.05088e+02   -9.67770e+02    0.00000e+00
+
+           Step           Time
+          66000       66.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.04693e+03    2.03453e+04    1.33050e+04    2.87311e+02    5.45199e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.95146e+03   -6.71236e+03    8.39749e+03   -2.49745e+05    1.28604e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.57134e+02    4.96813e+01   -2.05177e+05    6.09278e+04   -1.44249e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44871e+05    3.00781e+02   -1.17519e+03    0.00000e+00
+
+           Step           Time
+          67000       67.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.13293e+03    2.03338e+04    1.35095e+04    2.35883e+02    4.58534e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.83856e+03   -6.76101e+03    7.91783e+03   -2.48738e+05    1.26617e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.09161e+02    4.46475e+01   -2.04665e+05    6.13282e+04   -1.43336e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44889e+05    3.02758e+02   -1.35515e+03    0.00000e+00
+
+           Step           Time
+          68000       68.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.12706e+03    2.05751e+04    1.34555e+04    2.50575e+02    4.22910e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.84694e+03   -6.87593e+03    8.91884e+03   -2.49242e+05    1.25427e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.61084e+02    3.98881e+01   -2.04046e+05    6.13999e+04   -1.42646e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44903e+05    3.03112e+02   -1.02844e+03    0.00000e+00
+
+           Step           Time
+          69000       69.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.15562e+03    2.08003e+04    1.33844e+04    2.51883e+02    4.07237e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.81829e+03   -7.31298e+03    8.43433e+03   -2.48596e+05    1.23710e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.97149e+02    6.08202e+01   -2.04229e+05    6.19799e+04   -1.42249e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44920e+05    3.05975e+02   -1.38784e+03    0.00000e+00
+
+           Step           Time
+          70000       70.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.12875e+03    2.06127e+04    1.34768e+04    2.17869e+02    7.15939e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.96829e+03   -6.97378e+03    8.62403e+03   -2.49391e+05    1.29782e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.04154e+02    5.00433e+01   -2.04413e+05    6.17880e+04   -1.42625e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44927e+05    3.05027e+02   -8.80789e+02    0.00000e+00
+
+           Step           Time
+          71000       71.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.29927e+03    2.05490e+04    1.34545e+04    2.64215e+02    4.60825e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.80535e+03   -6.94332e+03    8.07081e+03   -2.48460e+05    1.23198e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.96658e+02    5.83671e+01   -2.04127e+05    6.16301e+04   -1.42497e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44951e+05    3.04248e+02   -1.00730e+03    0.00000e+00
+
+           Step           Time
+          72000       72.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.28405e+03    2.08147e+04    1.35801e+04    2.63680e+02    5.64030e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.84983e+03   -6.96894e+03    8.26632e+03   -2.48873e+05    1.28478e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.78848e+02    6.44745e+01   -2.03899e+05    6.24963e+04   -1.41403e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44967e+05    3.08524e+02   -1.33678e+03    0.00000e+00
+
+           Step           Time
+          73000       73.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.29698e+03    2.04031e+04    1.35180e+04    2.07399e+02    4.47583e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.83605e+03   -6.85813e+03    8.39568e+03   -2.48694e+05    1.26146e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.72528e+02    4.44653e+01   -2.04072e+05    6.23076e+04   -1.41764e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44984e+05    3.07593e+02   -1.55835e+03    0.00000e+00
+
+           Step           Time
+          74000       74.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.24456e+03    2.07554e+04    1.36954e+04    2.61602e+02    5.10472e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.90136e+03   -6.85988e+03    8.66570e+03   -2.49180e+05    1.24575e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.64346e+02    3.83929e+01   -2.03616e+05    6.24542e+04   -1.41162e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44986e+05    3.08316e+02   -1.64679e+03    0.00000e+00
+
+           Step           Time
+          75000       75.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.15406e+03    2.10626e+04    1.33770e+04    2.42485e+02    7.03613e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.94519e+03   -6.71565e+03    8.70471e+03   -2.48462e+05    1.27300e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.14571e+02    5.75513e+01   -2.02776e+05    6.19384e+04   -1.40838e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45004e+05    3.05770e+02   -1.11368e+03    0.00000e+00
+
+           Step           Time
+          76000       76.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.28235e+03    2.05190e+04    1.35881e+04    2.53879e+02    6.32423e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    3.00434e+03   -6.89345e+03    9.02752e+03   -2.49066e+05    1.24917e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.12477e+02    6.66101e+01   -2.03393e+05    6.26429e+04   -1.40750e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45014e+05    3.09248e+02   -1.23701e+03    0.00000e+00
+
+           Step           Time
+          77000       77.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.24800e+03    2.04593e+04    1.36095e+04    2.33308e+02    6.55701e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.93801e+03   -6.85697e+03    8.44668e+03   -2.48914e+05    1.30870e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.08680e+02    6.54888e+01   -2.03888e+05    6.18067e+04   -1.42081e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45032e+05    3.05120e+02   -1.59773e+03    0.00000e+00
+
+           Step           Time
+          78000       78.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.33722e+03    2.03359e+04    1.35592e+04    2.88275e+02    6.94031e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.95113e+03   -7.21552e+03    8.26304e+03   -2.48172e+05    1.22891e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.24764e+02    5.04568e+01   -2.03779e+05    6.18816e+04   -1.41897e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45043e+05    3.05490e+02   -1.48832e+03    0.00000e+00
+
+           Step           Time
+          79000       79.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.15944e+03    2.05758e+04    1.37500e+04    2.61592e+02    7.21612e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.89751e+03   -6.84055e+03    8.18605e+03   -2.47796e+05    1.25600e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.66481e+02    4.72178e+01   -2.02864e+05    6.27783e+04   -1.40086e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45063e+05    3.09916e+02   -1.20420e+03    0.00000e+00
+
+           Step           Time
+          80000       80.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.31976e+03    2.07493e+04    1.35083e+04    2.42897e+02    6.68574e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.94946e+03   -6.95382e+03    9.08000e+03   -2.48570e+05    1.19762e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.10460e+02    6.55893e+01   -2.02834e+05    6.26103e+04   -1.40224e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45089e+05    3.09087e+02   -1.32522e+03    0.00000e+00
+
+           Step           Time
+          81000       81.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.12348e+03    2.06908e+04    1.35523e+04    2.31527e+02    4.03884e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.95938e+03   -7.17899e+03    8.59820e+03   -2.48692e+05    1.27192e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.28949e+02    6.66754e+01   -2.03808e+05    6.22907e+04   -1.41517e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45100e+05    3.07509e+02   -1.28610e+03    0.00000e+00
+
+           Step           Time
+          82000       82.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.16902e+03    2.06955e+04    1.35963e+04    2.31704e+02    5.19846e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.90467e+03   -7.11493e+03    8.83532e+03   -2.49373e+05    1.22951e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.08957e+02    6.28503e+01   -2.04202e+05    6.18906e+04   -1.42312e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45105e+05    3.05534e+02   -8.00660e+02    0.00000e+00
+
+           Step           Time
+          83000       83.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.15579e+03    2.05808e+04    1.35598e+04    2.69211e+02    6.32375e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.92244e+03   -7.05485e+03    8.02829e+03   -2.48469e+05    1.27978e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.24633e+02    5.41538e+01   -2.04086e+05    6.21988e+04   -1.41887e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45134e+05    3.07056e+02   -1.23825e+03    0.00000e+00
+
+           Step           Time
+          84000       84.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.25483e+03    2.10739e+04    1.34575e+04    2.52421e+02    7.54435e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.86703e+03   -7.27743e+03    9.08615e+03   -2.48675e+05    1.27650e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.06205e+02    3.62166e+01   -2.03066e+05    6.21164e+04   -1.40949e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45142e+05    3.06649e+02   -8.65422e+02    0.00000e+00
+
+           Step           Time
+          85000       85.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.10838e+03    2.06386e+04    1.35177e+04    2.23492e+02    6.93985e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.90945e+03   -6.86942e+03    8.56138e+03   -2.48766e+05    1.26378e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.07663e+02    3.56346e+01   -2.03800e+05    6.19973e+04   -1.41803e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45167e+05    3.06061e+02   -1.42843e+03    0.00000e+00
+
+           Step           Time
+          86000       86.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.07490e+03    2.06899e+04    1.36005e+04    2.68886e+02    7.08606e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.96127e+03   -6.99458e+03    8.00902e+03   -2.47771e+05    1.28791e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.25517e+02    4.78306e+01   -2.03229e+05    6.23326e+04   -1.40896e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45187e+05    3.07716e+02   -8.93973e+02    0.00000e+00
+
+           Step           Time
+          87000       87.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.39454e+03    2.02260e+04    1.36309e+04    2.79443e+02    2.94255e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.79556e+03   -6.83493e+03    8.61449e+03   -2.49196e+05    1.27889e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.45220e+02    3.82606e+01   -2.04198e+05    6.21623e+04   -1.42036e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45197e+05    3.06875e+02   -1.35726e+03    0.00000e+00
+
+           Step           Time
+          88000       88.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.26054e+03    2.07166e+04    1.35171e+04    2.24149e+02    4.13170e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.89028e+03   -6.89225e+03    8.40998e+03   -2.48586e+05    1.29882e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.82039e+02    4.68926e+01   -2.03590e+05    6.19349e+04   -1.41655e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45202e+05    3.05753e+02   -1.45103e+03    0.00000e+00
+
+           Step           Time
+          89000       89.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.29336e+03    1.99109e+04    1.35358e+04    2.46817e+02    5.01536e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.96208e+03   -7.18818e+03    7.91964e+03   -2.48033e+05    1.23609e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.80484e+02    4.36139e+01   -2.04543e+05    6.15803e+04   -1.42962e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45220e+05    3.04002e+02   -1.18891e+03    0.00000e+00
+
+           Step           Time
+          90000       90.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.41027e+03    2.07150e+04    1.36243e+04    2.65760e+02    4.40430e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.80094e+03   -7.29433e+03    8.55245e+03   -2.49473e+05    1.25327e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.38644e+02    3.55541e+01   -2.04527e+05    6.08535e+04   -1.43674e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45220e+05    3.00414e+02   -1.84261e+03    0.00000e+00
+
+           Step           Time
+          91000       91.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.16154e+03    2.03384e+04    1.35879e+04    2.32633e+02    4.49465e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.83973e+03   -7.24256e+03    8.46433e+03   -2.49427e+05    1.21759e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.52297e+02    5.00826e+01   -2.05180e+05    6.12253e+04   -1.43954e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45243e+05    3.02250e+02   -1.63223e+03    0.00000e+00
+
+           Step           Time
+          92000       92.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.28562e+03    2.00681e+04    1.35390e+04    2.53840e+02    8.87156e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.86462e+03   -7.41395e+03    8.81117e+03   -2.49887e+05    1.24965e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.98664e+02    3.63915e+01   -2.05605e+05    6.09972e+04   -1.44608e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45269e+05    3.01124e+02   -1.21620e+03    0.00000e+00
+
+           Step           Time
+          93000       93.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.10442e+03    2.04305e+04    1.35525e+04    2.37972e+02    6.55442e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.83223e+03   -7.22534e+03    8.99035e+03   -2.50270e+05    1.22520e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.08423e+02    3.60929e+01   -2.05512e+05    6.11637e+04   -1.44348e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45276e+05    3.01946e+02   -1.32680e+03    0.00000e+00
+
+           Step           Time
+          94000       94.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.14877e+03    2.03069e+04    1.37155e+04    2.83025e+02    6.68815e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.85924e+03   -7.41257e+03    8.71972e+03   -2.49571e+05    1.29326e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.94268e+02    4.65839e+01   -2.05049e+05    6.16829e+04   -1.43366e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45296e+05    3.04509e+02   -1.30843e+03    0.00000e+00
+
+           Step           Time
+          95000       95.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.08419e+03    1.99770e+04    1.35066e+04    2.69208e+02    6.79671e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.85374e+03   -7.20030e+03    8.79662e+03   -2.50019e+05    1.20680e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.81438e+02    4.65475e+01   -2.05930e+05    6.19517e+04   -1.43978e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45313e+05    3.05836e+02   -9.40199e+02    0.00000e+00
+
+           Step           Time
+          96000       96.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.14094e+03    2.05149e+04    1.36497e+04    2.39241e+02    4.32922e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.80213e+03   -6.99521e+03    8.41682e+03   -2.49614e+05    1.27654e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.59969e+02    4.36704e+01   -2.05022e+05    6.12516e+04   -1.43771e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45317e+05    3.02380e+02   -1.26654e+03    0.00000e+00
+
+           Step           Time
+          97000       97.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.15448e+03    2.02983e+04    1.36417e+04    2.24245e+02    6.94738e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.98881e+03   -7.16732e+03    8.49544e+03   -2.49194e+05    1.26399e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.12235e+02    5.59186e+01   -2.04657e+05    6.09801e+04   -1.43677e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45333e+05    3.01039e+02   -1.17375e+03    0.00000e+00
+
+           Step           Time
+          98000       98.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.05741e+03    2.02553e+04    1.35331e+04    2.11844e+02    8.06753e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.93940e+03   -7.22365e+03    8.40376e+03   -2.49645e+05    1.33692e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.16580e+02    4.75416e+01   -2.05486e+05    6.06094e+04   -1.44877e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45353e+05    2.99209e+02   -1.36897e+03    0.00000e+00
+
+           Step           Time
+          99000       99.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.00522e+03    2.01346e+04    1.34393e+04    2.53363e+02    3.57941e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.97463e+03   -7.22383e+03    9.02969e+03   -2.50186e+05    1.23181e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.30015e+02    4.37681e+01   -2.05732e+05    6.09327e+04   -1.44799e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45369e+05    3.00805e+02   -8.98447e+02    0.00000e+00
+
+           Step           Time
+         100000      100.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.14757e+03    2.04988e+04    1.36804e+04    2.29212e+02    6.91704e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.85344e+03   -7.42945e+03    8.37585e+03   -2.48660e+05    1.22151e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.88864e+02    4.48985e+01   -2.04480e+05    6.16717e+04   -1.42808e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45386e+05    3.04453e+02   -1.51143e+03    0.00000e+00
+
+           Step           Time
+         101000      101.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.24389e+03    2.03954e+04    1.37088e+04    2.55336e+02    3.99168e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.86471e+03   -7.20976e+03    7.88336e+03   -2.48609e+05    1.23729e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.24058e+02    6.89746e+01   -2.04597e+05    6.13890e+04   -1.43208e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45396e+05    3.03058e+02   -1.45291e+03    0.00000e+00
+
+           Step           Time
+         102000      102.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.27698e+03    2.06555e+04    1.35679e+04    2.30811e+02    5.57589e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.89994e+03   -7.04995e+03    8.81999e+03   -2.49683e+05    1.25911e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.39755e+02    4.26348e+01   -2.04384e+05    6.15784e+04   -1.42806e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45414e+05    3.03993e+02   -9.94908e+02    0.00000e+00
+
+           Step           Time
+         103000      103.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.31281e+03    2.03427e+04    1.37230e+04    2.38160e+02    3.92641e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.94488e+03   -7.24153e+03    8.48912e+03   -2.49176e+05    1.23674e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.49063e+02    5.26249e+01   -2.04590e+05    6.19378e+04   -1.42652e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45418e+05    3.05767e+02   -1.16776e+03    0.00000e+00
+
+           Step           Time
+         104000      104.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.32958e+03    2.03629e+04    1.37215e+04    2.59772e+02    5.32226e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.83059e+03   -7.36213e+03    7.71758e+03   -2.48033e+05    1.25007e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.85926e+02    4.79063e+01   -2.04336e+05    6.14222e+04   -1.42914e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45438e+05    3.03222e+02   -2.00496e+03    0.00000e+00
+
+           Step           Time
+         105000      105.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.14603e+03    2.01724e+04    1.35239e+04    2.38304e+02    7.58507e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.89348e+03   -7.18889e+03    9.01496e+03   -2.49161e+05    1.21672e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.93741e+02    5.83614e+01   -2.04516e+05    6.23034e+04   -1.42212e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45452e+05    3.07572e+02   -1.05518e+03    0.00000e+00
+
+           Step           Time
+         106000      106.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.18138e+03    2.03831e+04    1.34301e+04    2.73184e+02    7.59038e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.92124e+03   -7.19903e+03    8.42689e+03   -2.49108e+05    1.24161e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.53082e+02    6.81409e+01   -2.04852e+05    6.20367e+04   -1.42816e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45461e+05    3.06255e+02   -8.67060e+02    0.00000e+00
+
+           Step           Time
+         107000      107.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.17974e+03    2.04603e+04    1.34653e+04    2.34963e+02    5.89502e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.91100e+03   -7.19958e+03    7.79289e+03   -2.47703e+05    1.23694e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.66351e+02    4.10181e+01   -2.04055e+05    6.05839e+04   -1.43472e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45464e+05    2.99083e+02   -1.07010e+03    0.00000e+00
+
+           Step           Time
+         108000      108.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.17001e+03    2.03084e+04    1.35944e+04    2.58262e+02    8.24636e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.95571e+03   -7.19676e+03    8.66771e+03   -2.49562e+05    1.19643e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.95179e+02    3.09685e+01   -2.04999e+05    6.16637e+04   -1.43335e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45478e+05    3.04414e+02   -1.25478e+03    0.00000e+00
+
+           Step           Time
+         109000      109.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.28364e+03    2.02094e+04    1.32240e+04    2.18888e+02    6.14203e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.94587e+03   -7.03701e+03    7.66787e+03   -2.48868e+05    1.30526e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.18184e+02    4.84947e+01   -2.05422e+05    6.02231e+04   -1.45199e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45485e+05    2.97302e+02   -1.75252e+03    0.00000e+00
+
+           Step           Time
+         110000      110.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.24665e+03    2.04826e+04    1.34298e+04    2.34504e+02    7.08054e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.85142e+03   -7.33481e+03    8.71367e+03   -2.50804e+05    1.20116e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.82541e+02    3.82747e+01   -2.06288e+05    6.14680e+04   -1.44820e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45507e+05    3.03448e+02   -1.76417e+03    0.00000e+00
+
+           Step           Time
+         111000      111.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.10446e+03    2.03146e+04    1.36679e+04    2.15987e+02    9.00856e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.90397e+03   -7.41735e+03    8.70246e+03   -2.50230e+05    1.20263e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.59400e+02    4.40880e+01   -2.05842e+05    6.14348e+04   -1.44407e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45524e+05    3.03284e+02   -1.01961e+03    0.00000e+00
+
+           Step           Time
+         112000      112.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.17769e+03    2.04535e+04    1.35899e+04    2.93182e+02    9.88762e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.98730e+03   -6.96973e+03    9.02721e+03   -2.50362e+05    1.26410e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.80609e+02    4.00216e+01   -2.04920e+05    6.16213e+04   -1.43298e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45532e+05    3.04205e+02   -1.17408e+03    0.00000e+00
+
+           Step           Time
+         113000      113.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.09529e+03    2.04181e+04    1.35280e+04    2.44249e+02    6.53806e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.83096e+03   -7.23907e+03    8.72489e+03   -2.49715e+05    1.27254e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.90738e+02    4.17678e+01   -2.05242e+05    6.10673e+04   -1.44175e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45549e+05    3.01470e+02   -1.40920e+03    0.00000e+00
+
+           Step           Time
+         114000      114.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.24745e+03    2.02268e+04    1.34819e+04    2.52083e+02    6.11680e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.91342e+03   -7.19595e+03    8.22523e+03   -2.48947e+05    1.26251e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.49623e+02    4.31577e+01   -2.04979e+05    6.10585e+04   -1.43921e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45568e+05    3.01426e+02   -1.83440e+03    0.00000e+00
+
+           Step           Time
+         115000      115.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.04018e+03    2.04520e+04    1.35504e+04    2.78488e+02    6.23848e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.83711e+03   -7.24177e+03    9.07530e+03   -2.50620e+05    1.21399e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.63055e+02    3.69844e+01   -2.05852e+05    6.18346e+04   -1.44017e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45576e+05    3.05258e+02   -1.11066e+03    0.00000e+00
+
+           Step           Time
+         116000      116.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.18500e+03    2.05498e+04    1.35929e+04    2.24184e+02    8.52907e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.93344e+03   -7.01288e+03    8.65817e+03   -2.49787e+05    1.29344e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.31960e+02    4.56272e+01   -2.04700e+05    6.19813e+04   -1.42719e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45590e+05    3.05982e+02   -1.07990e+03    0.00000e+00
+
+           Step           Time
+         117000      117.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.21393e+03    2.04565e+04    1.35793e+04    2.06936e+02    4.53592e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.88997e+03   -7.29833e+03    8.67361e+03   -2.49233e+05    1.23080e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.96948e+02    5.68092e+01   -2.04681e+05    6.11739e+04   -1.43507e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45596e+05    3.01996e+02   -1.28718e+03    0.00000e+00
+
+           Step           Time
+         118000      118.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.11017e+03    1.99834e+04    1.35433e+04    2.70040e+02    4.44844e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.93931e+03   -6.98050e+03    8.86729e+03   -2.50368e+05    1.27992e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.49439e+02    5.40458e+01   -2.05708e+05    6.15966e+04   -1.44111e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45625e+05    3.04083e+02   -1.61102e+03    0.00000e+00
+
+           Step           Time
+         119000      119.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.10387e+03    2.03773e+04    1.35563e+04    2.68769e+02    4.19193e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.90736e+03   -7.05354e+03    8.50162e+03   -2.49614e+05    1.23344e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.81567e+02    5.25560e+01   -2.05143e+05    6.10672e+04   -1.44076e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45631e+05    3.01469e+02   -1.33232e+03    0.00000e+00
+
+           Step           Time
+         120000      120.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.22874e+03    2.02688e+04    1.36602e+04    2.11797e+02    5.73956e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.91701e+03   -7.12352e+03    7.99819e+03   -2.48711e+05    1.26561e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.95542e+02    5.69865e+01   -2.04674e+05    6.14997e+04   -1.43175e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45642e+05    3.03604e+02   -1.42507e+03    0.00000e+00
+
+           Step           Time
+         121000      121.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.05778e+03    2.05695e+04    1.35305e+04    3.12523e+02    4.30733e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.91252e+03   -6.96436e+03    9.08518e+03   -2.50485e+05    1.24114e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.36386e+02    4.47921e+01   -2.05116e+05    6.14382e+04   -1.43678e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45653e+05    3.03301e+02   -1.43927e+03    0.00000e+00
+
+           Step           Time
+         122000      122.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.03497e+03    2.06660e+04    1.35312e+04    2.64323e+02    5.59321e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.85922e+03   -6.93766e+03    7.78632e+03   -2.48619e+05    1.26080e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    4.99814e+02    4.69779e+01   -2.04552e+05    6.09982e+04   -1.43553e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45669e+05    3.01128e+02   -1.55930e+03    0.00000e+00
+
+           Step           Time
+         123000      123.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.37545e+03    2.02653e+04    1.34774e+04    2.51779e+02    7.17715e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.85990e+03   -6.88767e+03    8.32847e+03   -2.49110e+05    1.26398e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.49305e+02    6.26024e+01   -2.04491e+05    6.17065e+04   -1.42785e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45697e+05    3.04625e+02   -1.47322e+03    0.00000e+00
+
+           Step           Time
+         124000      124.00000
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.24027e+03    2.06215e+04    1.36182e+04    2.79430e+02    5.66899e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.94066e+03   -7.16029e+03    8.11400e+03   -2.47890e+05    1.24788e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.40468e+02    3.99113e+01   -2.03351e+05    6.30166e+04   -1.40334e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45720e+05    3.11093e+02   -1.55154e+03    0.00000e+00
+
+           Step           Time
+         125000      125.00000
+
+Writing checkpoint, step 125000 at Sun Sep 22 17:21:37 2024
+
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.02729e+03    2.08144e+04    1.34856e+04    2.45027e+02    9.45070e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.93131e+03   -6.89847e+03    8.87881e+03   -2.49522e+05    1.30630e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.44367e+02    5.88450e+01   -2.04034e+05    6.27058e+04   -1.41328e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.45731e+05    3.09558e+02   -6.07292e+02    0.00000e+00
+
+
+Energy conservation over simulation part #1 of length 125 ps, time 0 to 125 ps
+  Conserved energy drift: -9.24e-04 kJ/mol/ps per atom
+
+
+	<======  ###############  ==>
+	<====  A V E R A G E S  ====>
+	<==  ###############  ======>
+
+	Statistics over 125001 steps using 1251 frames
+
+   Energies (kJ/mol)
+           Bond            U-B    Proper Dih.  Improper Dih.      CMAP Dih.
+    4.15664e+03    2.03776e+04    1.35218e+04    2.47267e+02    5.95816e+01
+          LJ-14     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.
+    2.89520e+03   -7.10609e+03    8.72664e+03   -2.49612e+05    1.24797e+03
+ Position Rest.     Dih. Rest.      Potential    Kinetic En.   Total Energy
+    5.10430e+02    4.86086e+01   -2.04926e+05    6.14579e+04   -1.43468e+05
+  Conserved En.    Temperature Pressure (bar)   Constr. rmsd
+   -1.44797e+05    3.03398e+02   -1.26474e+03    0.00000e+00
+
+   Total Virial (kJ/mol)
+    2.89261e+04   -1.96954e+01   -3.50705e+01
+   -1.96937e+01    2.88746e+04   -2.52209e+02
+   -3.50696e+01   -2.52207e+02    3.17669e+04
+
+   Pressure (bar)
+   -1.16767e+03    1.31340e-01    1.23857e+00
+    1.31102e-01   -1.16095e+03    2.85837e+01
+    1.23846e+00    2.85834e+01   -1.46561e+03
+
+         T-SOLU         T-MEMB         T-SOLV
+    3.04090e+02    3.03616e+02    3.03211e+02
+
+
+	M E G A - F L O P S   A C C O U N T I N G
+
+ NB=Group-cutoff nonbonded kernels    NxN=N-by-N cluster Verlet kernels
+ RF=Reaction-Field  VdW=Van der Waals  QSTab=quadratic-spline table
+ W3=SPC/TIP3p  W4=TIP4p (single or pairs)
+ V&F=Potential and force  V=Potential only  F=Force only
+
+ Computing:                               M-Number         M-Flops  % Flops
+-----------------------------------------------------------------------------
+ Pair Search distance check            2884.834272       25963.508     0.0
+ NxN QSTab Elec. + LJ [F]           3141489.770496   166498957.836    97.7
+ NxN QSTab Elec. + LJ [V&F]           31757.384960     2572348.182     1.5
+ 1,4 nonbonded interactions            2781.397251      250325.753     0.1
+ Shift-X                                 28.448991         170.694     0.0
+ Bonds                                  406.003248       23954.192     0.0
+ Propers                               3240.525924      742080.437     0.4
+ Impropers                               29.875239        6214.050     0.0
+ Dihedral Restr.                         10.500084        2100.017     0.0
+ Pos. Restr.                             74.375595        3718.780     0.0
+ Virial                                  28.505286         513.095     0.0
+ Stop-CM                                 28.448991         284.490     0.0
+ Calc-Ekin                               56.897982        1536.246     0.0
+ CMAP                                     8.500068       14450.116     0.0
+ Urey-Bradley                          1948.515588      356578.353     0.2
+-----------------------------------------------------------------------------
+ Total                                               170499195.746   100.0
+-----------------------------------------------------------------------------
+
+
+      R E A L   C Y C L E   A N D   T I M E   A C C O U N T I N G
+
+On 1 MPI rank, each using 6 OpenMP threads
+
+ Activity:              Num   Num      Call    Wall time         Giga-Cycles
+                        Ranks Threads  Count      (s)         total sum    %
+--------------------------------------------------------------------------------
+ Neighbor search           1    6       1251       4.163         54.951   5.8
+ Launch PP GPU ops.        1    6     248751       5.971         78.814   8.3
+ Force                     1    6     125001      44.868        592.261  62.5
+ PME GPU mesh              1    6     125001       5.184         68.431   7.2
+ Wait GPU NB local         1    6     125001       0.025          0.327   0.0
+ Wait GPU state copy       1    6     132503       1.230         16.238   1.7
+ NB X/F buffer ops.        1    6       1251       0.033          0.430   0.0
+ Write traj.               1    6         26       0.189          2.501   0.3
+ Rest                                             10.081        133.066  14.1
+--------------------------------------------------------------------------------
+ Total                                            71.744        947.020 100.0
+--------------------------------------------------------------------------------
+ Breakdown of PME mesh activities
+--------------------------------------------------------------------------------
+ Wait PME GPU gather       1    6     125001       0.021          0.284   0.0
+ Reduce GPU PME F          1    6     125001       0.018          0.242   0.0
+ Launch PME GPU ops.       1    6    1000024       4.914         64.860   6.8
+--------------------------------------------------------------------------------
+
+               Core t (s)   Wall t (s)        (%)
+       Time:      430.421       71.744      599.9
+                 (ns/day)    (hour/ns)
+Performance:      150.536        0.159
+Finished mdrun on rank 0 Sun Sep 22 17:21:37 2024
+

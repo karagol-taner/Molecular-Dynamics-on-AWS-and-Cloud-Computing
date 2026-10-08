@@ -1,0 +1,648 @@
+              :-) GROMACS - gmx mdrun, 2021.4-Ubuntu-2021.4-2 (-:
+
+                            GROMACS is written by:
+     Andrey Alekseenko              Emile Apol              Rossen Apostolov     
+         Paul Bauer           Herman J.C. Berendsen           Par Bjelkmar       
+       Christian Blau           Viacheslav Bolnykh             Kevin Boyd        
+     Aldert van Buuren           Rudi van Drunen             Anton Feenstra      
+    Gilles Gouaillardet             Alan Gray               Gerrit Groenhof      
+       Anca Hamuraru            Vincent Hindriksen          M. Eric Irrgang      
+      Aleksei Iupinov           Christoph Junghans             Joe Jordan        
+    Dimitrios Karkoulis            Peter Kasson                Jiri Kraus        
+      Carsten Kutzner              Per Larsson              Justin A. Lemkul     
+       Viveca Lindahl            Magnus Lundborg             Erik Marklund       
+        Pascal Merz             Pieter Meulenhoff            Teemu Murtola       
+        Szilard Pall               Sander Pronk              Roland Schulz       
+       Michael Shirts            Alexey Shvetsov             Alfons Sijbers      
+       Peter Tieleman              Jon Vincent              Teemu Virolainen     
+     Christian Wennberg            Maarten Wolf              Artem Zhmurov       
+                           and the project leaders:
+        Mark Abraham, Berk Hess, Erik Lindahl, and David van der Spoel
+
+Copyright (c) 1991-2000, University of Groningen, The Netherlands.
+Copyright (c) 2001-2019, The GROMACS development team at
+Uppsala University, Stockholm University and
+the Royal Institute of Technology, Sweden.
+check out http://www.gromacs.org for more information.
+
+GROMACS is free software; you can redistribute it and/or modify it
+under the terms of the GNU Lesser General Public License
+as published by the Free Software Foundation; either version 2.1
+of the License, or (at your option) any later version.
+
+GROMACS:      gmx mdrun, version 2021.4-Ubuntu-2021.4-2
+Executable:   /usr/bin/gmx
+Data prefix:  /usr
+Working dir:  /content/benchPEP-h-1
+Process ID:   36614
+Command line:
+  gmx mdrun -s /content/benchPEP-h-1/benchPEP-h.tpr -nsteps 10000 -deffnm benchPEP-h-1
+
+GROMACS version:    2021.4-Ubuntu-2021.4-2
+Precision:          mixed
+Memory model:       64 bit
+MPI library:        thread_mpi
+OpenMP support:     enabled (GMX_OPENMP_MAX_THREADS = 64)
+GPU support:        disabled
+SIMD instructions:  SSE4.1
+FFT library:        fftw-3.3.8-sse2-avx
+RDTSCP usage:       enabled
+TNG support:        enabled
+Hwloc support:      hwloc-2.5.0
+Tracing support:    disabled
+C compiler:         /usr/bin/cc GNU 11.2.0
+C compiler flags:   -msse4.1 -Wno-missing-field-initializers -fexcess-precision=fast -funroll-all-loops -O3 -DNDEBUG
+C++ compiler:       /usr/bin/c++ GNU 11.2.0
+C++ compiler flags: -msse4.1 -Wno-missing-field-initializers -fexcess-precision=fast -funroll-all-loops -fopenmp -O3 -DNDEBUG
+
+
+Running on 1 node with total 4 cores, 8 logical cores
+Hardware detected:
+  CPU info:
+    Vendor: AMD
+    Brand:  AMD EPYC 7B12
+    Family: 23   Model: 49   Stepping: 0
+    Features: aes amd apic avx avx2 clfsh cmov cx8 cx16 f16c fma htt lahf misalignsse mmx msr nonstop_tsc pclmuldq pdpe1gb popcnt pse rdrnd rdtscp sha sse2 sse3 sse4a sse4.1 sse4.2 ssse3 x2apic
+  Hardware topology: Full, with devices
+    Sockets, cores, and logical processors:
+      Socket  0: [   0   4] [   1   5] [   2   6] [   3   7]
+    Numa nodes:
+      Node  0 (54754004992 bytes mem):   0   4   1   5   2   6   3   7
+      Latency:
+               0
+         0  1.00
+    Caches:
+      L1: 32768 bytes, linesize 64 bytes, assoc. 8, shared 2 ways
+      L2: 524288 bytes, linesize 64 bytes, assoc. 8, shared 2 ways
+      L3: 16777216 bytes, linesize 64 bytes, assoc. 16, shared 8 ways
+    PCI devices:
+      0000:00:03.0  Id: 1af4:1004  Class: 0x0000  Numa: 0
+      0000:00:04.0  Id: 1af4:1000  Class: 0x0200  Numa: 0
+      0000:00:05.0  Id: 1af4:1002  Class: 0x00ff  Numa: 0
+      0000:00:06.0  Id: 1af4:1005  Class: 0x00ff  Numa: 0
+
+Highest SIMD level supported by all nodes in run: AVX2_256
+SIMD instructions selected at compile time:       SSE4.1
+This program was compiled for different hardware than you are running on,
+which could influence performance.
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+M. J. Abraham, T. Murtola, R. Schulz, S. Páll, J. C. Smith, B. Hess, E.
+Lindahl
+GROMACS: High performance molecular simulations through multi-level
+parallelism from laptops to supercomputers
+SoftwareX 1 (2015) pp. 19-25
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+S. Páll, M. J. Abraham, C. Kutzner, B. Hess, E. Lindahl
+Tackling Exascale Software Challenges in Molecular Dynamics Simulations with
+GROMACS
+In S. Markidis & E. Laure (Eds.), Solving Software Challenges for Exascale 8759 (2015) pp. 3-27
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+S. Pronk, S. Páll, R. Schulz, P. Larsson, P. Bjelkmar, R. Apostolov, M. R.
+Shirts, J. C. Smith, P. M. Kasson, D. van der Spoel, B. Hess, and E. Lindahl
+GROMACS 4.5: a high-throughput and highly parallel open source molecular
+simulation toolkit
+Bioinformatics 29 (2013) pp. 845-54
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+B. Hess and C. Kutzner and D. van der Spoel and E. Lindahl
+GROMACS 4: Algorithms for highly efficient, load-balanced, and scalable
+molecular simulation
+J. Chem. Theory Comput. 4 (2008) pp. 435-447
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+D. van der Spoel, E. Lindahl, B. Hess, G. Groenhof, A. E. Mark and H. J. C.
+Berendsen
+GROMACS: Fast, Flexible and Free
+J. Comp. Chem. 26 (2005) pp. 1701-1719
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+E. Lindahl and B. Hess and D. van der Spoel
+GROMACS 3.0: A package for molecular simulation and trajectory analysis
+J. Mol. Mod. 7 (2001) pp. 306-317
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+H. J. C. Berendsen, D. van der Spoel and R. van Drunen
+GROMACS: A message-passing parallel molecular dynamics implementation
+Comp. Phys. Comm. 91 (1995) pp. 43-56
+-------- -------- --- Thank You --- -------- --------
+
+Input Parameters:
+   integrator                     = md
+   tinit                          = 0
+   dt                             = 0.002
+   nsteps                         = 10000
+   init-step                      = 0
+   simulation-part                = 1
+   mts                            = false
+   comm-mode                      = Linear
+   nstcomm                        = 100000
+   bd-fric                        = 0
+   ld-seed                        = 1993
+   emtol                          = 10
+   emstep                         = 0.01
+   niter                          = 20
+   fcstep                         = 0
+   nstcgsteep                     = 1000
+   nbfgscorr                      = 10
+   rtpi                           = 0.05
+   nstxout                        = 0
+   nstvout                        = 0
+   nstfout                        = 0
+   nstlog                         = 100000
+   nstcalcenergy                  = 100000
+   nstenergy                      = 100000
+   nstxout-compressed             = 0
+   compressed-x-precision         = 0
+   cutoff-scheme                  = Verlet
+   nstlist                        = 40
+   pbc                            = xyz
+   periodic-molecules             = false
+   verlet-buffer-tolerance        = 0.005
+   rlist                          = 1.286
+   coulombtype                    = PME
+   coulomb-modifier               = Potential-shift
+   rcoulomb-switch                = 0
+   rcoulomb                       = 1.2
+   epsilon-r                      = 1
+   epsilon-rf                     = 1
+   vdw-type                       = Cut-off
+   vdw-modifier                   = Potential-shift
+   rvdw-switch                    = 0
+   rvdw                           = 1.2
+   DispCorr                       = No
+   table-extension                = 1
+   fourierspacing                 = 0.16
+   fourier-nx                     = 320
+   fourier-ny                     = 320
+   fourier-nz                     = 320
+   pme-order                      = 4
+   ewald-rtol                     = 1e-05
+   ewald-rtol-lj                  = 1e-05
+   lj-pme-comb-rule               = Geometric
+   ewald-geometry                 = 0
+   epsilon-surface                = 0
+   tcoupl                         = Berendsen
+   nsttcouple                     = 100
+   nh-chain-length                = 0
+   print-nose-hoover-chain-variables = false
+   pcoupl                         = Berendsen
+   pcoupltype                     = Isotropic
+   nstpcouple                     = 40
+   tau-p                          = 1
+   compressibility (3x3):
+      compressibility[    0]={ 4.50000e-05,  0.00000e+00,  0.00000e+00}
+      compressibility[    1]={ 0.00000e+00,  4.50000e-05,  0.00000e+00}
+      compressibility[    2]={ 0.00000e+00,  0.00000e+00,  4.50000e-05}
+   ref-p (3x3):
+      ref-p[    0]={ 1.00000e+00,  0.00000e+00,  0.00000e+00}
+      ref-p[    1]={ 0.00000e+00,  1.00000e+00,  0.00000e+00}
+      ref-p[    2]={ 0.00000e+00,  0.00000e+00,  1.00000e+00}
+   refcoord-scaling               = No
+   posres-com (3):
+      posres-com[0]= 0.00000e+00
+      posres-com[1]= 0.00000e+00
+      posres-com[2]= 0.00000e+00
+   posres-comB (3):
+      posres-comB[0]= 0.00000e+00
+      posres-comB[1]= 0.00000e+00
+      posres-comB[2]= 0.00000e+00
+   QMMM                           = false
+qm-opts:
+   ngQM                           = 0
+   constraint-algorithm           = Lincs
+   continuation                   = false
+   Shake-SOR                      = false
+   shake-tol                      = 0.0001
+   lincs-order                    = 4
+   lincs-iter                     = 1
+   lincs-warnangle                = 30
+   nwall                          = 0
+   wall-type                      = 9-3
+   wall-r-linpot                  = -1
+   wall-atomtype[0]               = -1
+   wall-atomtype[1]               = -1
+   wall-density[0]                = 0
+   wall-density[1]                = 0
+   wall-ewald-zfac                = 3
+   pull                           = false
+   awh                            = false
+   rotation                       = false
+   interactiveMD                  = false
+   disre                          = No
+   disre-weighting                = Conservative
+   disre-mixed                    = false
+   dr-fc                          = 1000
+   dr-tau                         = 0
+   nstdisreout                    = 100
+   orire-fc                       = 0
+   orire-tau                      = 0
+   nstorireout                    = 100
+   free-energy                    = no
+   cos-acceleration               = 0
+   deform (3x3):
+      deform[    0]={ 0.00000e+00,  0.00000e+00,  0.00000e+00}
+      deform[    1]={ 0.00000e+00,  0.00000e+00,  0.00000e+00}
+      deform[    2]={ 0.00000e+00,  0.00000e+00,  0.00000e+00}
+   simulated-tempering            = false
+   swapcoords                     = no
+   userint1                       = 0
+   userint2                       = 0
+   userint3                       = 0
+   userint4                       = 0
+   userreal1                      = 0
+   userreal2                      = 0
+   userreal3                      = 0
+   userreal4                      = 0
+   applied-forces:
+     electric-field:
+grpopts:
+   nrdf:  2.50283e+07
+   ref-t:         300
+   tau-t:          10
+annealing:          No
+annealing-npoints:           0
+   acc:	           0           0           0
+   nfreeze:           N           N           N
+   energygrp-flags[  0]: 0
+
+The -nsteps functionality is deprecated, and may be removed in a future version. Consider using gmx convert-tpr -nsteps or changing the appropriate .mdp file field.
+
+Overriding nsteps with value passed on the command line: 10000 steps, 20 ps
+
+Changing rlist from 1.286 to 1.283 for non-bonded 4x4 atom kernels
+
+Changing nstlist from 40 to 80, rlist from 1.283 to 1.324
+
+
+Using 1 MPI thread
+Using 8 OpenMP threads 
+
+Pinning threads with an auto-selected logical core stride of 1
+System total charge: 0.000
+Will do PME sum in reciprocal space for electrostatic interactions.
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+U. Essmann, L. Perera, M. L. Berkowitz, T. Darden, H. Lee and L. G. Pedersen 
+A smooth particle mesh Ewald method
+J. Chem. Phys. 103 (1995) pp. 8577-8592
+-------- -------- --- Thank You --- -------- --------
+
+Using a Gaussian width (1/beta) of 0.384195 nm for Ewald
+Potential shift: LJ r^-12: -1.122e-01 r^-6: -3.349e-01, Ewald -8.333e-06
+Initialized non-bonded Ewald tables, spacing: 1.02e-03 size: 1176
+
+Generated table with 1162 data points for 1-4 COUL.
+Tabscale = 500 points/nm
+Generated table with 1162 data points for 1-4 LJ6.
+Tabscale = 500 points/nm
+Generated table with 1162 data points for 1-4 LJ12.
+Tabscale = 500 points/nm
+
+
+Using SIMD 4x4 nonbonded short-range kernels
+
+Using a dual 4x4 pair-list setup updated with dynamic pruning:
+  outer list: updated every 80 steps, buffer 0.124 nm, rlist 1.324 nm
+  inner list: updated every 12 steps, buffer 0.001 nm, rlist 1.201 nm
+At tolerance 0.005 kJ/mol/ps per atom, equivalent classical 1x1 list would be:
+  outer list: updated every 80 steps, buffer 0.267 nm, rlist 1.467 nm
+  inner list: updated every 12 steps, buffer 0.047 nm, rlist 1.247 nm
+
+Using Lorentz-Berthelot Lennard-Jones combination rule
+Removing pbc first time
+
+Initializing LINear Constraint Solver
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+B. Hess and H. Bekker and H. J. C. Berendsen and J. G. E. M. Fraaije
+LINCS: A Linear Constraint Solver for molecular simulations
+J. Comp. Chem. 18 (1997) pp. 1463-1472
+-------- -------- --- Thank You --- -------- --------
+
+The number of constraints is 12000
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+S. Miyamoto and P. A. Kollman
+SETTLE: An Analytical Version of the SHAKE and RATTLE Algorithms for Rigid
+Water Models
+J. Comp. Chem. 13 (1992) pp. 952-962
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+H. J. C. Berendsen, J. P. M. Postma, A. DiNola and J. R. Haak
+Molecular dynamics with coupling to an external bath
+J. Chem. Phys. 81 (1984) pp. 3684-3690
+-------- -------- --- Thank You --- -------- --------
+
+There are: 12495503 Atoms
+
+Constraining the starting coordinates (step 0)
+
+Constraining the coordinates at t0-dt (step 0)
+Center of mass motion removal mode is Linear
+We have the following groups for center of mass motion removal:
+  0:  System
+RMS relative constraint deviation after constraining: 1.15e-05
+Initial temperature: 299.93 K
+
+Started mdrun on rank 0 Sun Sep 22 15:15:08 2024
+
+           Step           Time
+              0        0.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih.  Improper Dih.          LJ-14
+    4.40319e+02    5.03107e+04    7.77553e+04    4.91879e+03    2.62233e+04
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    9.73928e+04    2.65224e+07   -2.02614e+08    5.82209e+05   -1.75252e+08
+    Kinetic En.   Total Energy  Conserved En.    Temperature Pressure (bar)
+    3.12103e+07   -1.44042e+08   -1.44066e+08    2.99959e+02    3.79476e+02
+   Constr. rmsd
+    1.15575e-05
+
+Writing checkpoint, step 240 at Sun Sep 22 15:33:19 2024
+
+
+Writing checkpoint, step 480 at Sun Sep 22 15:51:06 2024
+
+
+Writing checkpoint, step 640 at Sun Sep 22 16:02:57 2024
+
+
+Writing checkpoint, step 880 at Sun Sep 22 16:20:41 2024
+
+
+Writing checkpoint, step 1040 at Sun Sep 22 16:32:30 2024
+
+
+Writing checkpoint, step 1280 at Sun Sep 22 16:50:16 2024
+
+
+Writing checkpoint, step 1440 at Sun Sep 22 17:02:10 2024
+
+
+Writing checkpoint, step 1680 at Sun Sep 22 17:20:19 2024
+
+
+Writing checkpoint, step 1840 at Sun Sep 22 17:32:33 2024
+
+
+Writing checkpoint, step 2080 at Sun Sep 22 17:51:04 2024
+
+
+Writing checkpoint, step 2240 at Sun Sep 22 18:03:14 2024
+
+
+Writing checkpoint, step 2480 at Sun Sep 22 18:21:51 2024
+
+
+Writing checkpoint, step 2640 at Sun Sep 22 18:34:31 2024
+
+
+Writing checkpoint, step 2880 at Sun Sep 22 18:52:22 2024
+
+
+Writing checkpoint, step 3040 at Sun Sep 22 19:04:13 2024
+
+
+Writing checkpoint, step 3280 at Sun Sep 22 19:21:59 2024
+
+
+Writing checkpoint, step 3440 at Sun Sep 22 19:33:50 2024
+
+
+Writing checkpoint, step 3680 at Sun Sep 22 19:51:34 2024
+
+
+Writing checkpoint, step 3840 at Sun Sep 22 20:03:23 2024
+
+
+Writing checkpoint, step 4080 at Sun Sep 22 20:21:06 2024
+
+
+Writing checkpoint, step 4240 at Sun Sep 22 20:32:56 2024
+
+
+Writing checkpoint, step 4480 at Sun Sep 22 20:50:38 2024
+
+
+Writing checkpoint, step 4640 at Sun Sep 22 21:02:27 2024
+
+
+Writing checkpoint, step 4880 at Sun Sep 22 21:20:11 2024
+
+
+Writing checkpoint, step 5040 at Sun Sep 22 21:32:02 2024
+
+
+Writing checkpoint, step 5280 at Sun Sep 22 21:49:44 2024
+
+
+Writing checkpoint, step 5520 at Sun Sep 22 22:07:29 2024
+
+
+Writing checkpoint, step 5680 at Sun Sep 22 22:19:19 2024
+
+
+Writing checkpoint, step 5920 at Sun Sep 22 22:37:06 2024
+
+
+Writing checkpoint, step 6080 at Sun Sep 22 22:48:56 2024
+
+
+Writing checkpoint, step 6320 at Sun Sep 22 23:06:43 2024
+
+
+Writing checkpoint, step 6480 at Sun Sep 22 23:18:36 2024
+
+
+Writing checkpoint, step 6720 at Sun Sep 22 23:36:20 2024
+
+
+Writing checkpoint, step 6880 at Sun Sep 22 23:48:12 2024
+
+
+Writing checkpoint, step 7120 at Mon Sep 23 00:05:55 2024
+
+
+Writing checkpoint, step 7280 at Mon Sep 23 00:17:55 2024
+
+
+Writing checkpoint, step 7520 at Mon Sep 23 00:37:09 2024
+
+
+Writing checkpoint, step 7680 at Mon Sep 23 00:49:50 2024
+
+
+Writing checkpoint, step 7840 at Mon Sep 23 01:02:36 2024
+
+
+Writing checkpoint, step 8080 at Mon Sep 23 01:21:41 2024
+
+
+Writing checkpoint, step 8240 at Mon Sep 23 01:34:02 2024
+
+
+Writing checkpoint, step 8480 at Mon Sep 23 01:52:26 2024
+
+
+Writing checkpoint, step 8640 at Mon Sep 23 02:04:43 2024
+
+
+Writing checkpoint, step 8800 at Mon Sep 23 02:16:51 2024
+
+
+Writing checkpoint, step 9040 at Mon Sep 23 02:35:02 2024
+
+
+Writing checkpoint, step 9200 at Mon Sep 23 02:47:07 2024
+
+
+Writing checkpoint, step 9440 at Mon Sep 23 03:05:04 2024
+
+
+Writing checkpoint, step 9600 at Mon Sep 23 03:17:01 2024
+
+
+Writing checkpoint, step 9840 at Mon Sep 23 03:34:46 2024
+
+
+           Step           Time
+          10000       20.00000
+
+Writing checkpoint, step 10000 at Mon Sep 23 03:46:53 2024
+
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih.  Improper Dih.          LJ-14
+    2.24068e+04    4.96594e+04    7.74592e+04    4.74538e+03    2.35111e+04
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    8.85126e+04    2.61475e+07   -2.01644e+08    5.92171e+05   -1.74638e+08
+    Kinetic En.   Total Energy  Conserved En.    Temperature Pressure (bar)
+    3.11764e+07   -1.43462e+08   -1.43976e+08    2.99633e+02   -8.82107e-01
+   Constr. rmsd
+    1.16131e-05
+
+
+Energy conservation over simulation part #1 of length 20 ns, time 0 to 20 ns
+  Conserved energy drift: 3.63e-04 kJ/mol/ps per atom
+
+
+	<======  ###############  ==>
+	<====  A V E R A G E S  ====>
+	<==  ###############  ======>
+
+	Statistics over 10001 steps using 1 frames
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih.  Improper Dih.          LJ-14
+    4.40319e+02    5.03107e+04    7.77553e+04    4.91879e+03    2.62233e+04
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    9.73928e+04    2.65224e+07   -2.02614e+08    5.82209e+05   -1.75252e+08
+    Kinetic En.   Total Energy  Conserved En.    Temperature Pressure (bar)
+    3.12103e+07   -1.44042e+08   -1.44066e+08    2.99959e+02    3.79476e+02
+   Constr. rmsd
+    0.00000e+00
+
+          Box-X          Box-Y          Box-Z
+    5.00000e+01    5.00000e+01    5.00000e+01
+
+   Total Virial (kJ/mol)
+    8.97828e+06   -1.38246e+04    3.46032e+03
+   -1.40315e+04    8.98273e+06    6.05963e+03
+    3.61415e+03    6.19758e+03    8.96443e+06
+
+   Pressure (bar)
+    3.79827e+02    2.68839e+00   -5.56382e-01
+    2.74335e+00    3.74702e+02   -4.80708e-01
+   -5.97250e-01   -5.17360e-01    3.83899e+02
+
+
+	M E G A - F L O P S   A C C O U N T I N G
+
+ NB=Group-cutoff nonbonded kernels    NxN=N-by-N cluster Verlet kernels
+ RF=Reaction-Field  VdW=Van der Waals  QSTab=quadratic-spline table
+ W3=SPC/TIP3p  W4=TIP4p (single or pairs)
+ V&F=Potential and force  V=Potential only  F=Force only
+
+ Computing:                               M-Number         M-Flops  % Flops
+-----------------------------------------------------------------------------
+ Pair Search distance check         1847284.067866    16625556.611     2.7
+ NxN QSTab Elec. + LJ [F]           5448101.117840   223372145.831    36.8
+ NxN QSTab Elec. + LJ [V&F]            1159.185080       68391.920     0.0
+ NxN QSTab Elec. [F]                4151468.789008   141149938.826    23.3
+ NxN QSTab Elec. [V&F]                  897.090024       36780.691     0.0
+ 1,4 nonbonded interactions             655.065500       58955.895     0.0
+ Calc Weights                        374902.576509    13496492.754     2.2
+ Spread Q Bspline                   7997921.632192    15995843.264     2.6
+ Gather F Bspline                   7997921.632192    47987529.793     7.9
+ 3D-FFT                            16363212.437628   130905699.501    21.6
+ Solve PME                             1024.102400       65542.554     0.0
+ Shift-X                               1574.433378        9446.600     0.0
+ Bonds                                  147.514750        8703.370     0.0
+ Angles                                 460.046000       77287.728     0.0
+ Propers                                740.074000      169476.946     0.0
+ Impropers                               72.507250       15081.508     0.0
+ Virial                                3136.382548       56454.886     0.0
+ Stop-CM                                 24.991006         249.910     0.0
+ P-Coupling                            3136.371253       18818.228     0.0
+ Calc-Ekin                            12520.494006      338053.338     0.1
+ Lincs                                  120.036000        7202.160     0.0
+ Lincs-Mat                              510.153000        2040.612     0.0
+ Constraint-V                        124726.630338     1122539.673     0.2
+ Constraint-Vir                        3127.000419       75048.010     0.0
+ Settle                               41499.676169    15354880.183     2.5
+-----------------------------------------------------------------------------
+ Total                                               607018160.792   100.0
+-----------------------------------------------------------------------------
+
+
+     R E A L   C Y C L E   A N D   T I M E   A C C O U N T I N G
+
+On 1 MPI rank, each using 8 OpenMP threads
+
+ Computing:          Num   Num      Call    Wall time         Giga-Cycles
+                     Ranks Threads  Count      (s)         total sum    %
+-----------------------------------------------------------------------------
+ Neighbor search        1    8        126    1125.008      20250.165   2.5
+ Force                  1    8      10001   36908.413     664352.279  81.8
+ PME mesh               1    8      10001    5688.432     102391.915  12.6
+ NB X/F buffer ops.     1    8      19876     786.400      14155.219   1.7
+ Write traj.            1    8         50     142.708       2568.741   0.3
+ Update                 1    8      10001     212.036       3816.655   0.5
+ Constraints            1    8      10003     238.838       4299.094   0.5
+ Rest                                          24.104        433.870   0.1
+-----------------------------------------------------------------------------
+ Total                                      45125.939     812267.938 100.0
+-----------------------------------------------------------------------------
+ Breakdown of PME mesh computation
+-----------------------------------------------------------------------------
+ PME spread             1    8      10001    1844.104      33193.907   4.1
+ PME gather             1    8      10001    2399.854      43197.435   5.3
+ PME 3D-FFT             1    8      20002    1353.423      24361.641   3.0
+ PME solve Elec         1    8      10001      90.071       1621.286   0.2
+-----------------------------------------------------------------------------
+
+               Core t (s)   Wall t (s)        (%)
+       Time:   361006.853    45125.939      800.0
+                         12h32:05
+                 (ns/day)    (hour/ns)
+Performance:        0.038      626.686
+Finished mdrun on rank 0 Mon Sep 23 03:47:16 2024
+

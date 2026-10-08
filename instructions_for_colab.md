@@ -2,7 +2,9 @@
 
 Update 2025.9: Fixed minor issues
 
-This guide provides detailed instructions for setting up and running molecular dynamics (MD) simulations on Google Colab Pro+, with optimized workflows for significant performance gains. 
+Update 2026.10: The build instructions now use GROMACS 2026.3. Current Colab runtimes install CUDA 13 with `apt-get install cuda`, and GROMACS versions before 2025.3 fail to link with CUDA 13 (`undefined reference to nbnxn_kernel_prune_cuda`). The packages are now installed before the build, and the notes at the end describe benchmarking, MPI runs and resuming simulations. The notebooks and settings used in our paper are described in the [README](README.md#reproducing-the-benchmarks-of-the-paper).
+
+This guide provides detailed instructions for setting up and running molecular dynamics (MD) simulations on Google Colab Pro+, with GROMACS compiled from source to use the GPU of the runtime. 
 
 Note: Google Colab Pro+ sessions have an unset runtime limit (typically 12-24 hours), and high-performance GPUs may not always be available. For longer simulations, this guide includes methods for saving and resuming interrupted simulations using Google Drive integration. If your simulation requires continuous computation beyond Colab's limitations, you may consider alternative cloud resources such as Google Compute Engine or AWS.
 
@@ -20,9 +22,9 @@ Before you begin, make sure you have the following:
 
 Our recently published [paper on bioRxiv](https://www.biorxiv.org/content/10.1101/2024.11.14.623563v1.abstract) explores:
 
-- Optimized GROMACS Performance on Colab: By re-compiling GROMACS on Colab, we achieved significant speed-ups compared to the default pre-compiled version.
+- GPU-enabled GROMACS on Colab: GROMACS compiled from source with CUDA support ran our 22,741-atom membrane benchmark 16 to 26 times faster than the Ubuntu package, which runs only on the CPU.
 - Session Management Solutions: Methods to address session timeouts and hardware limitations by saving progress to Google Drive and resuming interrupted simulations.
-- GPU vs. TPU Benchmarks: Comparative analysis of CUDA-enabled GPUs versus Google TPUv2 units, with insights into their relative advantages for MD simulations.
+- GPU and TPU runtimes: GROMACS cannot use TPUs, so the TPU v2 runtime is useful for GROMACS only as a 96-thread CPU node; the GROMACS log files show whether a run is limited by the CPU or the GPU.
 
 
 
@@ -48,6 +50,18 @@ For significantly better performance, especially when using GPUs, recompile GROM
 
 
 ```
+# Install required packages
+!apt-get update
+!apt-get install -y build-essential cmake git libfftw3-dev libgsl-dev
+
+# Current GPU runtimes come with the CUDA 13 toolkit (check with !nvcc --version), which needs GROMACS 2025.3 or later.
+# Install CUDA only if nvcc is missing:
+# !apt-get install cuda
+
+# Check if GPU is available (optional, but useful for verification)
+!nvidia-smi
+```
+```
 # remove if gromacs already installed:
 !gmx --version
 
@@ -55,16 +69,16 @@ For significantly better performance, especially when using GPUs, recompile GROM
 
 ```
 ```
-# Download the latest version of GROMACS (2025.2)
-!wget https://ftp.gromacs.org/gromacs/gromacs-2025.2.tar.gz
+# Download the latest version of GROMACS (2026.3)
+!wget https://ftp.gromacs.org/gromacs/gromacs-2026.3.tar.gz
 
 # Extract the tarball
-!tar xfz gromacs-2025.2.tar.gz
+!tar xfz gromacs-2026.3.tar.gz
 
 ```
 ```
 # Navigate to the GROMACS source directory
-%cd gromacs-2025.2
+%cd gromacs-2026.3
 
 # Create a build directory
 !mkdir build
@@ -73,7 +87,7 @@ For significantly better performance, especially when using GPUs, recompile GROM
 # Configure the build with CUDA (GPU) support
 !cmake .. -DGMX_BUILD_OWN_FFTW=ON -DGMX_GPU=CUDA -DCMAKE_INSTALL_PREFIX=/usr/local/gromacs
 
-# Compile the source code using all available cores
+# Compile the source code using all available cores (this takes 20 to 40 min with CUDA)
 !make -j$(nproc)
 
 # Install GROMACS
@@ -90,17 +104,6 @@ os.environ['PATH'] += ":/usr/local/gromacs/bin"
 
 ```
 
-```
-# Install required packages
-!apt-get update
-!apt-get install -y build-essential cmake git libfftw3-dev libgsl-dev
-
-# Install CUDA (if not already installed)
-!apt-get install cuda
-
-# Check if GPU is available (optional, but useful for verification)
-!nvidia-smi
-```
 
 4a. Option 1: You can upload files from the side-bar, files section.
    
@@ -112,9 +115,9 @@ drive.mount('/content/drive')
 
 5. For benchmark files, you check this website: (https://www.mpinat.mpg.de/grubmueller/bench)
 
-6. Add another code for the benchmark:   
+6. Add another code for the benchmark. Resetting the performance counters halfway (`-resethway`) removes the start-up phase from the measured throughput; very short runs are dominated by start-up overhead:
 ```
-!gmx mdrun -s benchMEM.tpr -nsteps 5000 -deffnm benchMEM && tar cvzf benchMEM.tar benchMEM*
+!gmx mdrun -s benchMEM.tpr -nsteps 10000 -resethway -deffnm benchMEM && tar cvzf benchMEM.tar benchMEM*
 ```
 
 7. You can download .log file from side-bar.
@@ -133,3 +136,11 @@ drive.mount('/content/drive')
 !chmod +x start.csh
 !csh start.csh
 ```
+
+10. To resume simulations after a session ends, run every simulation inside a Google Drive folder and use [`scripts/resume_production.sh`](scripts/resume_production.sh) in the new session. It skips finished production segments, continues an interrupted segment from its checkpoint (`gmx mdrun -deffnm step7_N -cpi step7_N.cpt`) and prepares the remaining segments with `gmx grompp -t`.
+
+11. With MPI builds, start `gmx grompp` without `mpirun`, add `--allow-run-as-root` to `mpirun` (Colab runs as root) and, with a single rank per GPU, `--bind-to none`; otherwise Open MPI binds the rank to one core. `--oversubscribe` is needed for more ranks than physical cores.
+
+12. To check the throughput of your runtime with the melittin membrane system of our paper, see [`benchmark/bench_melittin.sh`](benchmark/bench_melittin.sh).
+
+13. The maintained notebook [`Colab-codes/maintained/GROMACS_on_Colab_2026.ipynb`](Colab-codes/maintained/GROMACS_on_Colab_2026.ipynb) performs these steps on a current GPU runtime and writes all results to Google Drive.

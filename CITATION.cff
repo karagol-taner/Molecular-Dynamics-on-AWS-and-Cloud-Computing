@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this data or code, please cite the paper and this repository."
+title: "Molecular Dynamics on Google Compute Engine, Colab, AWS, and Cloud Computing"
+authors:
+  - family-names: "Karagöl"
+    given-names: "Taner"
+    orcid: "https://orcid.org/0009-0005-1011-7661"
+  - family-names: "Karagöl"
+    given-names: "Alper"
+    orcid: "https://orcid.org/0009-0001-7864-0732"
+license: GPL-3.0
+repository-code: "https://github.com/karagol-taner/Molecular-Dynamics-on-AWS-and-Cloud-Computing"
+doi: "10.5281/zenodo.10751372"
+preferred-citation:
+  type: article
+  title: "Benchmarking GROMACS on Optimized Colab Processors and the Flexibility of Cloud Computing for Molecular Dynamics"
+  authors:
+    - family-names: "Karagöl"
+      given-names: "Taner"
+      orcid: "https://orcid.org/0009-0005-1011-7661"
+    - family-names: "Karagöl"
+      given-names: "Alper"
+      orcid: "https://orcid.org/0009-0001-7864-0732"
+  journal: "bioRxiv"
+  year: 2024
+  doi: "10.1101/2024.11.14.623563"

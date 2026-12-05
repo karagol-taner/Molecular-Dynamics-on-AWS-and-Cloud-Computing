@@ -10,6 +10,8 @@ DOI/Cite:
 
 Full-text view (Springer Nature SharedIt): [https://rdcu.be/ptoSzBNEzxha](https://rdcu.be/ptoSzBNEzxha)
 
+Behind the Paper (Springer Nature Research Communities): [Opening Molecular Dynamics to Any Lab with a Browser: Benchmarking Source-Compiled GROMACS on Google Colab](https://communities.springernature.com/posts/opening-molecular-dynamics-to-any-lab-with-a-browser-benchmarking-source-compiled-gromacs-on-google-colab)
+
 or 
 
 [![DOI](https://zenodo.org/badge/761850636.svg)](https://zenodo.org/doi/10.5281/zenodo.10751372)

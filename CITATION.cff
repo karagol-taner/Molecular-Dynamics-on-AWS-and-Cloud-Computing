@@ -13,7 +13,7 @@ repository-code: "https://github.com/karagol-taner/Molecular-Dynamics-on-AWS-and
 doi: "10.5281/zenodo.10751372"
 preferred-citation:
   type: article
-  title: "Benchmarking GROMACS on Optimized Colab Processors and the Flexibility of Cloud Computing for Molecular Dynamics"
+  title: "Benchmarking Source-Compiled GROMACS on Google Colab Runtimes for Cloud-Based Molecular Dynamics"
   authors:
     - family-names: "Karagöl"
       given-names: "Taner"
@@ -21,6 +21,9 @@ preferred-citation:
     - family-names: "Karagöl"
       given-names: "Alper"
       orcid: "https://orcid.org/0009-0001-7864-0732"
-  journal: "bioRxiv"
-  year: 2024
-  doi: "10.1101/2024.11.14.623563"
+  journal: "Journal of Computer-Aided Molecular Design"
+  volume: 41
+  issue: 1
+  start: 7
+  year: 2026
+  doi: "10.1007/s10822-026-00988-y"

@@ -10,7 +10,7 @@ Note: Google Colab Pro+ sessions have an unset runtime limit (typically 12-24 ho
 
 This information is provided without any advice, recommendations, or guarantees.
 
-Please cite [our paper on bioRxiv](https://www.biorxiv.org/content/10.1101/2024.11.14.623563v1.abstract) if you find these instructions useful.
+Please cite [our paper in the Journal of Computer-Aided Molecular Design](https://doi.org/10.1007/s10822-026-00988-y) ([full-text view via SharedIt](https://rdcu.be/ptoSzBNEzxha)) if you find these instructions useful.
 
 ## Prerequisites
 
@@ -20,7 +20,7 @@ Before you begin, make sure you have the following:
 - Knowledge of molecular dynamics simulations and BASH commands
 - Familiarity with using Google Colab notebooks
 
-Our recently published [paper on bioRxiv](https://www.biorxiv.org/content/10.1101/2024.11.14.623563v1.abstract) explores:
+Our [paper in the Journal of Computer-Aided Molecular Design](https://doi.org/10.1007/s10822-026-00988-y) explores:
 
 - GPU-enabled GROMACS on Colab: GROMACS compiled from source with CUDA support ran our 22,741-atom membrane benchmark 16 to 26 times faster than the Ubuntu package, which runs only on the CPU.
 - Session Management Solutions: Methods to address session timeouts and hardware limitations by saving progress to Google Drive and resuming interrupted simulations.
@@ -38,7 +38,7 @@ Our recently published [paper on bioRxiv](https://www.biorxiv.org/content/10.110
 
 2. **For longer background runtime (considered up to 24 hours) and better hardware availability, consider subscribing to Google Colab Pro+.**
 
-Important: Please check our paper to decide which processor type you prefer and detailed information: [Our paper on bioRxiv](https://www.biorxiv.org/content/10.1101/2024.11.14.623563v1.abstract)
+Important: Please check our paper to decide which processor type you prefer and detailed information: [Benchmarking Source-Compiled GROMACS on Google Colab Runtimes for Cloud-Based Molecular Dynamics](https://doi.org/10.1007/s10822-026-00988-y)
 
 3a. **Option 1**: Quick Setup - Less performance: Install GROMACS:
 ```

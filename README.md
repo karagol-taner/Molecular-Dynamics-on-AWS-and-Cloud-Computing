@@ -2,11 +2,13 @@
 
 Molecular Dynamics on Google Compute Engine, AWS (Amazon Web Services), and other Cloud Computing services
 
-This repository accompanies [our preprint on bioRxiv](https://www.biorxiv.org/content/10.1101/2024.11.14.623563v1.abstract), which benchmarks GROMACS on the GPU, TPU and CPU runtimes of Google Colab. A revised version of the paper, *Benchmarking Source-Compiled GROMACS on Google Colab Runtimes for Cloud-Based Molecular Dynamics*, is under review; the section [Reproducing the benchmarks of the paper](#reproducing-the-benchmarks-of-the-paper) describes the files that belong to it.
+This repository accompanies our paper in the *Journal of Computer-Aided Molecular Design*, [*Benchmarking Source-Compiled GROMACS on Google Colab Runtimes for Cloud-Based Molecular Dynamics*](https://doi.org/10.1007/s10822-026-00988-y), which benchmarks GROMACS on the GPU, TPU, and CPU runtimes of Google Colab; the section [Reproducing the benchmarks of the paper](#reproducing-the-benchmarks-of-the-paper) describes the files that belong to it.
 
 DOI/Cite:
 
-[Karagöl, T., & Karagöl, A. (2024). Benchmarking GROMACS on Optimized Colab Processors and the Flexibility of Cloud Computing for Molecular Dynamics. bioRxiv, 2024-11.](https://www.biorxiv.org/content/10.1101/2024.11.14.623563v1.abstract) 
+[Karagöl, T., & Karagöl, A. (2026). Benchmarking Source-Compiled GROMACS on Google Colab Runtimes for Cloud-Based Molecular Dynamics. *Journal of Computer-Aided Molecular Design*, 41(1), 7.](https://doi.org/10.1007/s10822-026-00988-y)
+
+Full-text view (Springer Nature SharedIt): [https://rdcu.be/ptoSzBNEzxha](https://rdcu.be/ptoSzBNEzxha)
 
 or 
 
@@ -41,7 +43,7 @@ Our paper explores:
 
 ## Reproducing the benchmarks of the paper
 
-This section was added with the revision of the paper (October 2026). The benchmarks were run on the Google Colab runtimes of September 2024; the runs of the Max Planck Institute systems with MPI builds on the TPU v2 runtime were added in November 2024. All runtimes were used with the High-RAM option, which gave the T4 and CPU-only runtimes eight hardware threads and the L4 and A100 runtimes 12; a standard T4 runtime had two in October 2026.
+The benchmarks in the paper were run on the Google Colab runtimes of September 2024; the runs of the Max Planck Institute systems with MPI builds on the TPU v2 runtime were added in November 2024. All runtimes were used with the High-RAM option, which gave the T4 and CPU-only runtimes eight hardware threads and the L4 and A100 runtimes 12; a standard T4 runtime had two in October 2026.
 
 ### Contents
 
@@ -55,7 +57,7 @@ This section was added with the revision of the paper (October 2026). The benchm
 | `benchmark/` | `bench_melittin.sh`, a reduced benchmark of the melittin system (three repeats with `-resethway`). |
 | `scripts/` | `resume_production.sh`, which resumes interrupted simulations from Google Drive. |
 | `logs/` | The GROMACS log files of all runs reported in the paper (`Hardware-CHARMM/` for the melittin system, `Hardware-Bench/` for the Max Planck Institute systems). |
-| `Supplementary_Information.xlsx` | Supplementary Tables S1 to S7 of the revised paper. |
+| `Supplementary_Information.xlsx` | Supplementary Tables S1 to S7 of the paper. |
 | `analysis/` | The Python scripts that parse the log files and produce the tables and figures of the paper. |
 
 ### Versions used in the paper

@@ -5,7 +5,7 @@ This guide provides instructions for setting up and running molecular dynamics s
 
 This information is provided without any advice, recommendations, or guarantees.
 
-Please cite [our paper on bioRxiv](https://www.biorxiv.org/content/10.1101/2024.11.14.623563v1.abstract) if you find these instructions useful.
+Please cite [our paper in the Journal of Computer-Aided Molecular Design](https://doi.org/10.1007/s10822-026-00988-y) if you find these instructions useful.
 
 ## Prerequisites
 
